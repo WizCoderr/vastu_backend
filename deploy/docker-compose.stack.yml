@@ -19,6 +19,7 @@ services:
       dockerfile: Dockerfile
     image: vastu-backend:${IMAGE_TAG:-latest}
     restart: unless-stopped
+    init: true
     env_file:
       - ../.env
     environment:

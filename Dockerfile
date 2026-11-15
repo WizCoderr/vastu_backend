@@ -1,74 +1,39 @@
 # syntax=docker/dockerfile:1
 
-FROM oven/bun:1.2.21 AS base
+FROM oven/bun:1.4.4-slim AS base
 WORKDIR /app
-
-FROM base AS deps
-COPY package.json bun.lock* ./
-RUN bun install --frozen-lockfile
-
-FROM base AS build
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
-# schema requires DATABASE_URL at generate time; generate does not connect to the DB
-ENV DATABASE_URL="mongodb://localhost:27017/vastu"
-COPY --from=deps /app/node_modules ./node_modules
-COPY prisma ./prisma/
-COPY package.json bun.lock* ./
-RUN ./node_modules/.bin/prisma generate
-
-FROM base AS runtime
 ENV NODE_ENV=production \
-    PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
+    PUPPETEER_SKIP_DOWNLOAD=true \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates \
-    chromium \
-    fonts-liberation \
-    libasound2 \
-    libatk-bridge2.0-0 \
-    libatk1.0-0 \
-    libcairo2 \
-    libcups2 \
-    libdbus-1-3 \
-    libdrm2 \
-    libgbm1 \
-    libgdk-pixbuf-2.0-0 \
-    libglib2.0-0 \
-    libgtk-3-0 \
-    libnspr4 \
-    libnss3 \
-    libpango-1.0-0 \
-    libx11-6 \
-    libx11-xcb1 \
-    libxcb1 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxext6 \
-    libxfixes3 \
-    libxrandr2 \
-    xdg-utils \
+# chromium: whatsapp-web.js (apt pulls in every shared lib it needs)
+# openssl:  Prisma query/schema engines
+# uid 101 / gid 102 match the previous image, so existing volumes stay writable
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates openssl chromium fonts-liberation \
     && rm -rf /var/lib/apt/lists/* \
-    && if [ ! -e /usr/bin/chromium ] && [ -e /usr/bin/chromium-browser ]; then \
-         ln -s /usr/bin/chromium-browser /usr/bin/chromium; \
-       fi
+    && groupadd --system --gid 102 vastu \
+    && useradd --system --uid 101 --gid vastu --create-home vastu \
+    && chown vastu:vastu /app
 
-COPY --from=deps /app/node_modules ./node_modules
-COPY package.json bun.lock* ./
-COPY prisma ./prisma/
-COPY src ./src/
-# Must come after COPY src — host src/generated is darwin and would overwrite linux engines
-COPY --from=build /app/src/generated ./src/generated
-COPY docker/entrypoint-api.sh /entrypoint-api.sh
+FROM base AS deps
+RUN --mount=type=bind,source=package.json,target=package.json \
+    --mount=type=bind,source=bun.lock,target=bun.lock \
+    --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile --production
 
-# Regenerate on the runtime image (OpenSSL 3) so Query Engine matches debian-openssl-3.0.x
-ENV DATABASE_URL="mongodb://localhost:27017/vastu"
-RUN ./node_modules/.bin/prisma generate \
-    && chmod +x /entrypoint-api.sh \
+FROM base
+COPY --chown=vastu:vastu --from=deps /app/node_modules ./node_modules
+COPY --chown=vastu:vastu package.json ./
+COPY --chown=vastu:vastu prisma ./prisma
+COPY --chown=vastu:vastu src ./src
+COPY --chmod=755 docker/entrypoint-api.sh /entrypoint-api.sh
+
+# DATABASE_URL is only needed to parse the schema; generate never connects
+RUN DATABASE_URL="mongodb://localhost:27017/vastu" ./node_modules/.bin/prisma generate \
+    && rm -rf /root/.cache \
     && mkdir -p storage/invoices uploads .wwebjs_auth \
-    && addgroup --system vastu \
-    && adduser --system --ingroup vastu vastu \
-    && chown -R vastu:vastu /app
+    && chown -R vastu:vastu src/generated storage uploads .wwebjs_auth
 
 USER vastu
 EXPOSE 3030
