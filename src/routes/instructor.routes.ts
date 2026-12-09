@@ -2,16 +2,10 @@ import { Router, RequestHandler } from 'express';
 import { InstructorIntent } from '../course/instructor.intent';
 import { requireAdmin } from '../core/authMiddleware';
 import { AuthIntent } from '../auth/auth.intent';
-import multer from 'multer';
-import fs from 'fs';
+import { courseAssetUpload } from '../middleware/upload.middleware';
 
 const router = Router();
 
-const tempDir = 'temp_uploads/';
-if (!fs.existsSync(tempDir)) {
-    fs.mkdirSync(tempDir);
-}
-const upload = multer({ dest: tempDir });
 
 // Create a new course
 router.post('/courses', requireAdmin, InstructorIntent.createCourse as RequestHandler);
@@ -36,7 +30,7 @@ router.get('/courses/:courseId/sections', requireAdmin, InstructorIntent.getAllS
 // --- S3 Migration Endpoints ---
 
 // Consolidated Upload (handles Image, Video, PDF)
-router.post('/upload', requireAdmin, upload.single('file') as any, InstructorIntent.unifiedUpload as RequestHandler);
+router.post('/upload', requireAdmin, ...courseAssetUpload.single('file'), InstructorIntent.unifiedUpload as RequestHandler);
 
 // Legacy/Frontend compatibility: Presigned URL for client-side upload
 router.post('/upload/presigned-url', requireAdmin, InstructorIntent.getPresignedUrl as RequestHandler);

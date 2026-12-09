@@ -1,13 +1,6 @@
 import { Router, RequestHandler } from 'express';
 import * as ctrl from './remidies.controller';
-import multer from 'multer';
-import fs from 'fs';
-
-const tempDir = 'temp_uploads/';
-if (!fs.existsSync(tempDir)) {
-    fs.mkdirSync(tempDir);
-}
-const upload = multer({ dest: tempDir });
+import { imageUpload } from '../middleware/upload.middleware';
 
 // ─────────────────────────────────────────────
 // PUBLIC CATALOG ROUTES  (no auth — shop browse)
@@ -43,15 +36,15 @@ export const remidiesAdminRouter = Router();
 
 // Category management
 remidiesAdminRouter.get('/categories', ctrl.getCategories as RequestHandler);
-remidiesAdminRouter.post('/categories', upload.single('image'), ctrl.createCategory as RequestHandler);
-remidiesAdminRouter.put('/categories/:id', upload.single('image'), ctrl.updateCategory as RequestHandler);
+remidiesAdminRouter.post('/categories', ...imageUpload.single('image'), ctrl.createCategory as RequestHandler);
+remidiesAdminRouter.put('/categories/:id', ...imageUpload.single('image'), ctrl.updateCategory as RequestHandler);
 remidiesAdminRouter.delete('/categories/:id', ctrl.deleteCategory as RequestHandler);
 
 // Product management
 remidiesAdminRouter.get('/products/all', ctrl.getAllProducts as RequestHandler);
 remidiesAdminRouter.get('/products', ctrl.getProducts as RequestHandler);
-remidiesAdminRouter.post('/products', upload.array('images', 10), ctrl.createProduct as RequestHandler);
-remidiesAdminRouter.put('/products/:id', upload.array('images', 10), ctrl.updateProduct as RequestHandler);
+remidiesAdminRouter.post('/products', ...imageUpload.array('images', 10), ctrl.createProduct as RequestHandler);
+remidiesAdminRouter.put('/products/:id', ...imageUpload.array('images', 10), ctrl.updateProduct as RequestHandler);
 remidiesAdminRouter.delete('/products/:id/images', ctrl.deleteProductImage as RequestHandler);
 remidiesAdminRouter.delete('/products/:id', ctrl.deleteProduct as RequestHandler);
 

@@ -19,17 +19,24 @@ const app = express();
 
 // Middleware
 app.use(helmet());
-const allowedOrigins = [
+const productionOrigins = [
   "https://admin.vastuarunsharma.com",
   "https://vastuarunsharma.com",
   "https://www.vastuarunsharma.com",
   "https://api.vastuarunsharma.com",
+];
+// Local dev servers are only trusted when running in development.
+const devOrigins = [
   "http://127.0.0.1:3001",
   "http://localhost:3001",
   "http://localhost:5173",
   "http://localhost:5174",
   "http://localhost:5175",
 ];
+const isDevelopment = process.env.NODE_ENV === "development";
+const allowedOrigins = isDevelopment
+  ? [...productionOrigins, ...devOrigins]
+  : productionOrigins;
 
 app.use(
   cors({
@@ -48,7 +55,7 @@ app.use(
 app.set("trust proxy", 1);
 app.use(globalRateLimit);
 app.use(compression());
-app.use(morgan("dev"));
+app.use(morgan(isDevelopment ? "dev" : "combined"));
 app.use(cookieParser());
 app.use(auditLogMiddleware);
 
@@ -58,15 +65,12 @@ app.use(
   express.urlencoded({ extended: false }),
 );
 
-// Legacy UPI bank webhooks may send JSON
-app.use("/api/payments/webhook", express.json({ limit: "2mb" }));
+// Invoices are NOT served statically: file names are sequential, so a public folder would
+// expose every customer's invoice. Use the authenticated /api/payments/invoices/:id/download.
 
-// Serve invoice files
-app.use("/storage/invoices", express.static("storage/invoices"));
-
-// For everything else using JSON
-app.use(express.json({ limit: "50mb" }));
-app.use(express.urlencoded({ extended: true, limit: "50mb" }));
+// For everything else using JSON (file uploads go through multer, not JSON)
+app.use(express.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: true, limit: "2mb" }));
 
 // Routes
 app.use("/api/public", publicRoutes); // /api/public/courses
@@ -82,13 +86,10 @@ app.use("/api/wallet", walletRoutes);
 // Serve uploaded files
 app.use("/uploads", express.static("uploads"));
 
-// Health check
-app.get("/health", async (_req, res) => {
-  const { config: coreConfig } = await import("./core/config");
+// Health check (no configuration details)
+app.get("/health", (_req, res) => {
   res.status(200).json({
     status: "ok",
-    paymentProvider: coreConfig.paymentProvider,
-    googleWalletConfigured: coreConfig.googleWallet.configured,
     timestamp: new Date().toISOString(),
   });
 });
@@ -133,9 +134,9 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   res.status(isClientError ? 400 : 500).json({
     success: false,
     error:
-      process.env.NODE_ENV === 'production' && !isClientError
-        ? 'Internal Server Error'
-        : message,
+      isDevelopment || isClientError
+        ? message
+        : 'Internal Server Error',
   });
 });
 
