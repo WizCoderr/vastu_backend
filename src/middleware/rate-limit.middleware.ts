@@ -20,8 +20,8 @@ export function createRedisRateLimiter(options: RateLimitOptions) {
     const key = `${options.keyPrefix}:${req.ip ?? 'unknown'}${userPart}`;
     const redis = getRedis();
 
-    try {
-      if (redis) {
+    if (redis) {
+      try {
         const count = await redis.incr(key);
         if (count === 1) {
           await redis.expire(key, options.windowSec);
@@ -31,25 +31,25 @@ export function createRedisRateLimiter(options: RateLimitOptions) {
           return res.status(429).json({ success: false, error: RATE_LIMIT_ERROR });
         }
         return next();
+      } catch {
+        // Redis unavailable: keep limiting with the in-process counter instead of failing open.
       }
+    }
 
-      const now = Date.now();
-      const entry = memoryCounts.get(key);
-      if (!entry || entry.resetAt <= now) {
-        memoryCounts.set(key, { count: 1, resetAt: now + options.windowSec * 1000 });
-        return next();
-      }
-
-      entry.count += 1;
-      if (entry.count > options.max) {
-        const retryAfterSec = Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
-        res.setHeader('Retry-After', String(retryAfterSec));
-        return res.status(429).json({ success: false, error: RATE_LIMIT_ERROR });
-      }
-      return next();
-    } catch {
+    const now = Date.now();
+    const entry = memoryCounts.get(key);
+    if (!entry || entry.resetAt <= now) {
+      memoryCounts.set(key, { count: 1, resetAt: now + options.windowSec * 1000 });
       return next();
     }
+
+    entry.count += 1;
+    if (entry.count > options.max) {
+      const retryAfterSec = Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
+      res.setHeader('Retry-After', String(retryAfterSec));
+      return res.status(429).json({ success: false, error: RATE_LIMIT_ERROR });
+    }
+    return next();
   };
 }
 
