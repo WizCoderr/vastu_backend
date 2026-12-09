@@ -490,34 +490,4 @@ export class PaymentIntent {
             res.status(500).json({ error: "Free enrollment failed" });
         }
     }
-
-    static async getPaymentApis(req: any, res: Response) {
-        const apis = {
-            student: [
-                { method: "POST", path: "/api/payments/course/order", description: "Create PayU course payment" },
-                { method: "POST", path: "/api/payments/course/verify", description: "Poll/reconcile course payment status" },
-                { method: "GET", path: "/api/payments/course/plan/:courseId", description: "Course installment plan" },
-                { method: "GET", path: "/api/payments/plan/:courseId", description: "Course installment plan (alias)" },
-                { method: "GET", path: "/api/payments/course/:courseId/my-payments", description: "Student course payments" },
-                { method: "POST", path: "/api/payments/course/installment/:paymentId", description: "Pay installment via PayU" },
-                { method: "POST", path: "/api/payments/installment/order", description: "Pay installment via PayU (body.paymentId)" },
-                { method: "POST", path: "/api/payments/remidies/order", description: "Create PayU shop payment" },
-                { method: "POST", path: "/api/payments/remidies/verify", description: "Poll/reconcile shop payment status" },
-                { method: "POST", path: "/api/payments/payu/callback", description: "PayU surl/furl browser callback" },
-                { method: "POST", path: "/api/payments/payu/webhook", description: "PayU server-to-server webhook" },
-                { method: "POST", path: "/api/payments/payu/hash", description: "Generate CheckoutPro SDK hash" },
-                { method: "GET", path: "/api/payments/payu/status/:txnid", description: "PayU payment status" },
-                { method: "POST", path: "/api/payments/create", description: "Create UPI payment (legacy)" },
-                { method: "POST", path: "/api/payments/verify", description: "Verify UPI payment (legacy)" },
-            ],
-            admin: [
-                { method: "GET", path: "/api/payments/admin/transactions", description: "Online / PayU transactions" },
-                { method: "POST", path: "/api/payments/admin/reconcile", description: "Manual UTR reconcile" },
-                { method: "POST", path: "/api/payments/admin/refund/:paymentId", description: "Refund a completed PayU payment" },
-                { method: "GET", path: "/api/payments/admin/export", description: "Export CSV" },
-                { method: "GET", path: "/api/payments/admin/all", description: "Unified payments view" },
-            ],
-        };
-        res.json({ success: true, data: apis });
-    }
 }

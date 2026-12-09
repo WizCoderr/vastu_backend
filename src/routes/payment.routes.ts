@@ -1,7 +1,7 @@
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import { requireAuth, requireAdmin } from "../core/authMiddleware";
 import { PaymentIntent } from "../payment/payment.intent";
-import { PaymentWebhookIntent } from "../payment/payment-webhook.intent";
+import { config } from "../core/config";
 import {
   paymentCreateRateLimit,
   paymentVerifyRateLimit,
@@ -10,11 +10,15 @@ import {
 
 const router = Router();
 
-// API Discovery
-router.get("/", PaymentIntent.getPaymentApis);
-
-// Webhooks (no auth — signature verified in handler)
-router.post("/webhook/:bank", webhookRateLimit, PaymentWebhookIntent.handleWebhook);
+// Legacy UPI endpoints are only served when PAYMENT_PROVIDER=upi. With PayU active they
+// must not be reachable: the UPI flow trusts a client-supplied amount and, with the mock
+// bank provider, reports every payment as completed.
+const requireUpiProvider: RequestHandler = (_req, res, next) => {
+  if (config.paymentProvider !== "upi") {
+    return res.status(410).json({ success: false, error: "This payment method is no longer available" });
+  }
+  return next();
+};
 
 // PayU browser callback + S2S webhook (form-urlencoded)
 router.post("/payu/callback", webhookRateLimit, PaymentIntent.handlePayuCallback);
@@ -25,9 +29,9 @@ router.get("/payu/status/:txnid", requireAuth, paymentVerifyRateLimit, PaymentIn
 // =============================================================================
 //  UPI PAYMENTS (STUDENT) — legacy when PAYMENT_PROVIDER=upi
 // =============================================================================
-router.post("/create", requireAuth, paymentCreateRateLimit, PaymentIntent.createPayment);
-router.post("/verify", requireAuth, paymentVerifyRateLimit, PaymentIntent.verifyPayment);
-router.get("/status/:transactionId", requireAuth, paymentVerifyRateLimit, PaymentIntent.getPaymentStatus);
+router.post("/create", requireUpiProvider, requireAuth, paymentCreateRateLimit, PaymentIntent.createPayment);
+router.post("/verify", requireUpiProvider, requireAuth, paymentVerifyRateLimit, PaymentIntent.verifyPayment);
+router.get("/status/:transactionId", requireUpiProvider, requireAuth, paymentVerifyRateLimit, PaymentIntent.getPaymentStatus);
 router.get("/history", requireAuth, PaymentIntent.getPaymentHistory);
 router.get("/invoices/:id/download", requireAuth, PaymentIntent.downloadInvoice);
 
