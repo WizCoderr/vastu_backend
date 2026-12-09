@@ -2,6 +2,7 @@ import { createHash, randomBytes, randomInt } from 'crypto';
 import { prisma } from "../core/prisma";
 import { signToken, signRefreshToken, createRefreshTokenRecord } from '../core/jwt';
 import { hashPassword, verifyPassword, needsRehash } from '../core/password';
+import { getLoginLockSeconds, recordLoginFailure, clearLoginFailures } from '../core/login-lockout';
 import { config } from '../core/config';
 import { EmailService } from '../notification/email.service';
 import logger from '../utils/logger';
@@ -37,7 +38,7 @@ export class AuthReducer {
                 email: dto.email,
                 password: hashedPassword,
                 name: dto.name,
-                role: dto.role || 'student',
+                role: 'student', // never trust a client-supplied role
                 phoneNumber: dto.phoneNumber,
             },
         });
@@ -61,17 +62,27 @@ export class AuthReducer {
     }
 
     static async login(dto: LoginDto): Promise<Result<AuthResponse>> {
+        const lockedFor = await getLoginLockSeconds(dto.email);
+        if (lockedFor > 0) {
+            const minutes = Math.ceil(lockedFor / 60);
+            return Result.fail(`Too many failed attempts. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`);
+        }
+
         const user = await prisma.user.findUnique({ where: { email: dto.email } });
 
         if (!user) {
+            await recordLoginFailure(dto.email);
             return Result.fail('Invalid credentials');
         }
 
         const isMatch = await verifyPassword(dto.password, user.password);
 
         if (!isMatch) {
+            await recordLoginFailure(dto.email);
             return Result.fail('Invalid credentials');
         }
+
+        await clearLoginFailures(dto.email);
 
         if (await needsRehash(user.password)) {
             const newHash = await hashPassword(dto.password);
@@ -177,7 +188,7 @@ export class AuthReducer {
                     expiresMinutes,
                 });
             } catch (emailError) {
-                if (config.env === 'development' || config.smtp.logOnly) {
+                if (config.env === 'development') {
                     logger.warn('AuthReducer.forgotPassword: SMTP failed, logging OTP instead', {
                         email: dto.email,
                         error: emailError,
@@ -192,8 +203,12 @@ export class AuthReducer {
             }
 
             const response: AuthMessageResponse = { message: this.forgotPasswordMessage };
-            if (config.env === 'development' || config.smtp.logOnly || !delivered) {
-                response.devOtp = otp;
+            // The OTP must never be returned by the API outside local development:
+            // anyone could request a reset for any email and read the code back.
+            if (config.env === 'development') {
+                if (!delivered) response.devOtp = otp;
+            } else if (!delivered) {
+                throw new Error('Password reset email was not delivered');
             }
 
             return Result.ok(response);
