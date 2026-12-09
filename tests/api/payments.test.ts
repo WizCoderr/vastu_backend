@@ -14,19 +14,23 @@ describe("Payments API", () => {
     await client.close();
   });
 
-  test("GET /api/payments/ returns API discovery document", async () => {
-    const res = await client.request("GET", "/api/payments/");
-    expect(res.status).toBe(200);
+  test("unsigned bank webhook route is gone (it marked any payment as paid)", async () => {
+    const res = await client.request("POST", "/api/payments/webhook/mock", {
+      body: { merchantTxnRef: "any-txn" },
+    });
+    expect(res.status).toBe(404);
+  });
 
-    const body = (await res.json()) as {
-      success?: boolean;
-      data?: { student?: unknown[]; admin?: unknown[] };
-    };
-    expect(body.success).toBe(true);
-    expect(Array.isArray(body.data?.student)).toBe(true);
-    expect(Array.isArray(body.data?.admin)).toBe(true);
-    expect(body.data!.student!.length).toBeGreaterThan(0);
-    expect(body.data!.admin!.length).toBeGreaterThan(0);
+  test("legacy UPI create is disabled while PayU is the provider", async () => {
+    const res = await client.request("POST", "/api/payments/create", {
+      body: { amount: 1, description: "x" },
+    });
+    expect(res.status).toBe(410);
+  });
+
+  test("invoice PDFs are not served from a public static folder", async () => {
+    const res = await client.request("GET", "/storage/invoices/INV-2026-000001.pdf");
+    expect(res.status).toBe(404);
   });
 
   test("GET /api/payments/course/plan/:courseId returns installment plan array", async () => {

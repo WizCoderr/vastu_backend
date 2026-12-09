@@ -9,7 +9,6 @@ export type RouteSpec = {
 export const publicRoutes: RouteSpec[] = [
   { method: "GET", path: "/" },
   { method: "GET", path: "/health" },
-  { method: "GET", path: "/api/payments/" },
   { method: "GET", path: "/api/public/courses" },
   { method: "GET", path: "/api/public/google-reviews" },
   { method: "GET", path: "/api/public/remidies/categories" },

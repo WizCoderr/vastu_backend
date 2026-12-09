@@ -28,11 +28,10 @@ describe("Health & root API", () => {
 
     const body = (await res.json()) as {
       status?: string;
-      paymentProvider?: string;
       timestamp?: string;
     };
     expect(body.status).toBe("ok");
-    expect(body.paymentProvider).toBeDefined();
+    expect(body).not.toHaveProperty("paymentProvider");
     expect(body.timestamp).toBeDefined();
   });
 
