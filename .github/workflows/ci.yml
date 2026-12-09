@@ -1,30 +1,144 @@
-name: Backend CI
+name: CI & Deploy
 
 on:
   push:
-    paths:
-      - '**'
-    branches: [main, master]
+    branches: [master]
+    paths-ignore: ['**.md', 'docs/**', 'graphify-out/**']
   pull_request:
-    paths:
-      - '**'
+    paths-ignore: ['**.md', 'docs/**', 'graphify-out/**']
+  workflow_dispatch:
+
+# Cancel stale runs on PR branches. Never cancel a master run: it may be mid-deploy.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+permissions:
+  contents: read
 
 jobs:
   test:
+    name: Test & build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Throwaway MongoDB started below; the API tests go through Prisma
+      DATABASE_URL: mongodb://localhost:27017/vastu_ci?replicaSet=rs0&directConnection=true
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install
+      - uses: actions/checkout@v7
+
+      - name: Start MongoDB (single-node replica set, as Prisma needs)
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for _ in $(seq 1 30); do
+            docker exec mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' 2>/dev/null | grep -q 1 && break
+            sleep 1
+          done
+          docker exec mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})'
+
+      - name: Read Bun version from Dockerfile
+        id: bun
+        run: |
+          echo "version=$(grep -m1 -oE 'oven/bun:[0-9.]+' Dockerfile | cut -d: -f2)" >> "$GITHUB_OUTPUT"
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ steps.bun.outputs.version }}
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - run: bun install --frozen-lockfile
       - run: bunx prisma generate
       - run: bun run test
       - run: bun run build
 
-  production-smoke:
+  docker:
+    name: Docker image
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Reports critical, fixable vulnerabilities. Does not block deploys.
+  security:
+    name: Vulnerability scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scanners: vuln
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+  deploy:
+    name: Deploy to VPS
+    needs: [test, docker]
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: deploy-backend
+      cancel-in-progress: false
+    steps:
+      - uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 20m
+          script: |
+            set -e
+            cd ~/vastu_backend
+            # .env holds all secrets and is gitignored; it must already exist on the VPS
+            if [ ! -f .env ]; then
+              echo "ERROR: ~/vastu_backend/.env is missing. Create it from .env.example before deploying."
+              exit 1
+            fi
+            git fetch origin master
+            # Deploy exactly the commit that passed CI
+            git reset --hard ${{ github.sha }}
+            if ! grep -q '^PAYU_MERCHANT_KEY_PROD=.\+' .env && ! grep -q '^PAYU_MERCHANT_KEY=.\+' .env; then
+              echo "WARNING: No PayU merchant key found in .env; payments will fail until credentials are set."
+            fi
+            # docker-compose.yml is what runs in production (container vastu_backend on 127.0.0.1:3030).
+            # Not deploy/docker-compose.stack.yml: its edge nginx would clash with the host nginx on 80/443.
+            docker compose up -d --build
+            # Each --build leaves the previous image untagged; remove those and old build cache
+            docker image prune -f || true
+            docker builder prune -f --filter until=72h || true
+
+  smoke:
+    name: Production smoke test
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read Bun version from Dockerfile
+        id: bun
+        run: |
+          echo "version=$(grep -m1 -oE 'oven/bun:[0-9.]+' Dockerfile | cut -d: -f2)" >> "$GITHUB_OUTPUT"
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ steps.bun.outputs.version }}
+      - run: bun install --frozen-lockfile
+      - name: Wait for the API to come back after the restart
+        run: curl -fsS --retry 20 --retry-delay 6 --retry-all-errors -o /dev/null https://api.vastuarunsharma.com/health
       - run: bun run test:production
+        env:
+          # Optional: enables the authenticated login check
+          PROD_TEST_EMAIL: ${{ secrets.PROD_TEST_EMAIL }}
+          PROD_TEST_PASSWORD: ${{ secrets.PROD_TEST_PASSWORD }}
