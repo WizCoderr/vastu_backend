@@ -22,4 +22,11 @@ storage/invoices/*
 uploads/*
 .wwebjs_auth
 *.md
-deploy/.env
+deploy
+scripts
+backups
+graphify-out
+temp_uploads
+package-lock.json
+.claude
+.DS_Store

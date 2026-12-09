@@ -32,6 +32,12 @@ export function createPaymentProvider(): PaymentProvider {
       return new KotakProvider(bankConfig());
     case 'mock':
     default:
+      // The mock provider marks every payment as completed. Never allow it outside local development.
+      if (config.env !== 'development') {
+        throw new Error(
+          'PAYMENT_BANK_PROVIDER is unset or "mock"; the mock bank provider is disabled outside NODE_ENV=development',
+        );
+      }
       return mockBankProvider;
   }
 }

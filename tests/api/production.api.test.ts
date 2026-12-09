@@ -137,17 +137,11 @@ describe(`Production API (${PRODUCTION_API_BASE})`, () => {
   });
 
   describe("payments", () => {
-    test("GET /api/payments/ returns discovery document", async () => {
-      const res = await client.request("GET", "/api/payments/");
-      expect(res.status).toBe(200);
-
-      const body = (await res.json()) as {
-        success?: boolean;
-        data?: { student?: unknown[]; admin?: unknown[] };
-      };
-      expect(body.success).toBe(true);
-      expect(Array.isArray(body.data?.student)).toBe(true);
-      expect(Array.isArray(body.data?.admin)).toBe(true);
+    test("unsigned bank webhook route is gone", async () => {
+      const res = await client.request("POST", "/api/payments/webhook/mock", {
+        body: { merchantTxnRef: "any-txn" },
+      });
+      expect(res.status).toBe(404);
     });
 
     test("POST /api/payments/payu/callback redirects on invalid hash", async () => {

@@ -1,23 +1,25 @@
 import { z } from 'zod';
 
-const emailField = z.string().email().transform((value) => value.trim().toLowerCase());
+const emailField = z.string().max(254).email().transform((value) => value.trim().toLowerCase());
+const passwordField = z.string().min(8).max(128);
+const nameField = z.string().trim().min(2).max(100);
+const phoneField = z.string().trim().regex(/^\+?[0-9 ()-]{10,20}$/, 'Invalid phone number');
 
 export const registerSchema = z.object({
     email: emailField,
-    password: z.string().min(6),
-    name: z.string().min(2),
-    role: z.enum(['student', 'admin']).optional(), // Optional, default to student in logic
-    phoneNumber: z.string().min(10),
+    password: passwordField,
+    name: nameField,
+    phoneNumber: phoneField,
 });
 
 export const updateProfileSchema = z.object({
-    name: z.string().optional(),
-    phoneNumber: z.string().min(10).optional(),
+    name: nameField.optional(),
+    phoneNumber: phoneField.optional(),
 });
 
 export const loginSchema = z.object({
     email: emailField,
-    password: z.string(),
+    password: z.string().min(1).max(128),
 });
 
 export const forgotPasswordSchema = z.object({
@@ -25,8 +27,8 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-    token: z.string().min(1),
-    password: z.string().min(6),
+    token: z.string().min(1).max(256),
+    password: passwordField,
 });
 
 export const verifyResetOtpSchema = z.object({

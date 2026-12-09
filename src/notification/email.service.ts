@@ -6,6 +6,15 @@ import {
     buildPasswordResetOtpEmailText,
 } from "./templates/password-reset-otp.email";
 
+/** Escape user-controlled text before putting it into email HTML. */
+const escapeHtml = (value: unknown): string =>
+    String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
 export interface ReceiptData {
     receiptId: string;
     date: Date;
@@ -131,19 +140,19 @@ export class EmailService {
         return `
             <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #333;">
                 <h1 style="color: #111;">Payment Receipt</h1>
-                <p>Hi ${data.userName},</p>
+                <p>Hi ${escapeHtml(data.userName)},</p>
                 <p>Thank you for your payment. Here are your transaction details:</p>
                 <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0;">
-                    <p><strong>Receipt ID:</strong> ${data.receiptId}</p>
+                    <p><strong>Receipt ID:</strong> ${escapeHtml(data.receiptId)}</p>
                     <p><strong>Date:</strong> ${data.date.toLocaleDateString()}</p>
                     <p><strong>Amount Paid:</strong> ₹${data.amount}</p>
-                    ${data.serialNumber ? `<p><strong>Serial Number:</strong> ${data.serialNumber}</p>` : ''}
-                    ${data.courseTitle ? `<p><strong>Description:</strong> ${data.courseTitle}</p>` : ''}
+                    ${data.serialNumber ? `<p><strong>Serial Number:</strong> ${escapeHtml(data.serialNumber)}</p>` : ''}
+                    ${data.courseTitle ? `<p><strong>Description:</strong> ${escapeHtml(data.courseTitle)}</p>` : ''}
                 </div>
                 ${data.items && data.items.length > 0 ? `
                     <h3>Items:</h3>
                     <ul>
-                        ${data.items.map(item => `<li>${item.name} x ${item.quantity}: ₹${item.price * item.quantity}</li>`).join('')}
+                        ${data.items.map(item => `<li>${escapeHtml(item.name)} x ${item.quantity}: ₹${item.price * item.quantity}</li>`).join('')}
                     </ul>
                 ` : ''}
                 ${(data.subtotalAmount !== undefined && (data.bulkDiscount || data.couponDiscount)) ? `

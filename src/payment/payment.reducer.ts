@@ -890,6 +890,12 @@ export class PaymentReducer {
         return Result.fail("hashString is required for this hashName");
       }
 
+      const unsafe = this.rejectUnsafeSdkHashString(String(hashString), hashType);
+      if (unsafe) {
+        paymentLogger.warn("PayU SDK hash request rejected", { txnid, hashName, reason: unsafe });
+        return Result.fail("Hash request not allowed");
+      }
+
       const hash = generateSdkHash({
         hashName,
         hashString,
@@ -900,6 +906,34 @@ export class PaymentReducer {
     } catch (error: any) {
       return Result.fail(error.message || "Hash generation failed");
     }
+  }
+
+  /**
+   * The SDK hash endpoint signs a client-provided string with the merchant salt, so it must
+   * never sign something PayU would accept as a payment hash (key|txnid|amount|...|udf5||||||)
+   * or as a money-moving API command (refund, cancel, capture...). PayU's dynamic SDK hashes
+   * have the short form "key|command|var1|". Returns a reason string when the request is unsafe.
+   */
+  private static rejectUnsafeSdkHashString(hashString: string, hashType?: string): string | null {
+    if (hashString.length > 4096) return "hashString too long";
+    // V2 (HMAC-SHA256) and mcpLookup (HMAC-SHA1) are keyed hashes, not usable as v1 sha512 hashes.
+    if (hashType === "V2") return null;
+
+    const fields = hashString.split("|");
+    if (fields[0] === getPayuMerchantKey()) {
+      // key|command|var1|... — at most a few fields; a payment hash string has 16.
+      if (fields.length > 6) return "too many fields for a dynamic hash";
+      const command = (fields[1] ?? "").trim();
+      if (!/^[A-Za-z0-9_]+$/.test(command)) return "invalid command";
+      if (/refund|cancel|capture|settle|payout|invoice|payment_link|udf_update|delete|edit|save|update/i.test(command)) {
+        return `command ${command} not allowed`;
+      }
+      return null;
+    }
+    // Strings that don't start with the merchant key (e.g. mcpLookup payloads) must not look
+    // like a pipe-delimited PayU hash input.
+    if (fields.length > 6) return "too many fields";
+    return null;
   }
 
   static async getPayuStatus(userId: string, txnid: string) {
@@ -929,6 +963,21 @@ export class PaymentReducer {
     if (!terminal) {
       try {
         const remote = await verifyPaymentS2S(txnid);
+        const storedAmount = Number(
+          productPayment ? productPayment.amount : studentPayment!.amount,
+        );
+        if (
+          isPayuSuccessStatus(remote.status) &&
+          (!remote.amount || !amountsEqual(remote.amount, storedAmount))
+        ) {
+          // Same tamper check as the callback: never fulfil a payment for less than was ordered.
+          paymentLogger.warn("PayU S2S amount mismatch", {
+            txnid,
+            reportedAmount: remote.amount,
+            storedAmount,
+          });
+          return Result.fail("Payment amount mismatch");
+        }
         if (isPayuSuccessStatus(remote.status)) {
           const mihpayid = remote.mihpayid || txnid;
           if (productPayment) {
