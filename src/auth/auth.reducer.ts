@@ -16,15 +16,87 @@ import {
     AuthMessageResponse,
     VerifyResetOtpResponse,
     UserDto,
+    AuthFailure,
 } from './auth.dto';
 import { Result } from '../core/result';
+import {
+    claimDeviceSlot,
+    isDeviceLimitedRole,
+    isDeviceSessionActive,
+    type DeviceMeta,
+} from '../device/device.service';
+import { DEVICE_MESSAGES, type AuthErrorCode, type DeviceInfoDto } from '../device/device.dto';
+
+type AuthResult<T> = Result<T, string> | AuthFailure;
+
+const authFail = (error: string, code?: AuthErrorCode, requestId?: string): AuthFailure => ({
+    success: false,
+    error,
+    ...(code ? { code } : {}),
+    ...(requestId ? { requestId } : {}),
+});
+
+type AuthUserRecord = {
+    id: string;
+    email: string;
+    name: string | null;
+    role: string;
+    phoneNumber: string;
+    enrolledCourseIds: string[];
+};
+
+const toUserDto = (user: AuthUserRecord): UserDto => ({
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    role: user.role,
+    phoneNumber: user.phoneNumber,
+    enrolledCourseIds: user.enrolledCourseIds,
+});
+
+async function issueTokens(user: AuthUserRecord, sid?: string): Promise<AuthResponse> {
+    const payload = { userId: user.id, role: user.role, ...(sid ? { sid } : {}) };
+    const token = signToken(payload);
+    const refreshToken = signRefreshToken(payload);
+    await createRefreshTokenRecord(user.id, refreshToken, sid);
+    return { token, refreshToken, user: toUserDto(user) };
+}
+
+/** Gives a student's device its platform slot, or explains why it can't log in yet. */
+async function resolveDeviceSession(
+    user: AuthUserRecord,
+    device: DeviceInfoDto | undefined,
+    meta: DeviceMeta,
+): Promise<{ sid?: string } | AuthFailure> {
+    if (!isDeviceLimitedRole(user.role)) return {};
+    if (!device) return authFail(DEVICE_MESSAGES.updateRequired, 'APP_UPDATE_REQUIRED');
+
+    const claim = await claimDeviceSlot(user.id, device, meta);
+    if (claim.status === 'active') return { sid: claim.device.id };
+    if (claim.status === 'pending') {
+        return authFail(
+            DEVICE_MESSAGES.approvalRequired(claim.request.platform),
+            'DEVICE_APPROVAL_REQUIRED',
+            claim.request.id,
+        );
+    }
+    return authFail('Please try again in a moment.');
+}
+
+const isFailure = (value: object): value is AuthFailure =>
+    'success' in value && (value as AuthFailure).success === false;
 
 export class AuthReducer {
     private static readonly forgotPasswordMessage = 'If the account exists, a reset code has been sent.';
     private static readonly invalidResetTokenMessage = 'Invalid or expired reset token';
     private static readonly invalidOtpMessage = 'Invalid or expired code';
 
-    static async register(dto: RegisterDto): Promise<Result<AuthResponse>> {
+    static async register(dto: RegisterDto, meta: DeviceMeta = {}): Promise<AuthResult<AuthResponse>> {
+        // Self-registered users are always students, so device info is required up front.
+        if (!dto.device) {
+            return authFail(DEVICE_MESSAGES.updateRequired, 'APP_UPDATE_REQUIRED');
+        }
+
         const existingUser = await prisma.user.findUnique({ where: { email: dto.email } });
 
         if (existingUser) {
@@ -43,25 +115,13 @@ export class AuthReducer {
             },
         });
 
-        const token = signToken({ userId: user.id, role: user.role });
-        const refreshToken = signRefreshToken({ userId: user.id, role: user.role });
-        await createRefreshTokenRecord(user.id, refreshToken);
+        const session = await resolveDeviceSession(user, dto.device, meta);
+        if (isFailure(session)) return session;
 
-        return Result.ok({
-            token,
-            refreshToken,
-            user: {
-                id: user.id,
-                email: user.email,
-                name: user.name,
-                role: user.role,
-                phoneNumber: user.phoneNumber,
-                enrolledCourseIds: user.enrolledCourseIds
-            },
-        });
+        return Result.ok(await issueTokens(user, session.sid));
     }
 
-    static async login(dto: LoginDto): Promise<Result<AuthResponse>> {
+    static async login(dto: LoginDto, meta: DeviceMeta = {}): Promise<AuthResult<AuthResponse>> {
         const lockedFor = await getLoginLockSeconds(dto.email);
         if (lockedFor > 0) {
             const minutes = Math.ceil(lockedFor / 60);
@@ -92,22 +152,10 @@ export class AuthReducer {
             });
         }
 
-        const token = signToken({ userId: user.id, role: user.role });
-        const refreshToken = signRefreshToken({ userId: user.id, role: user.role });
-        await createRefreshTokenRecord(user.id, refreshToken);
+        const session = await resolveDeviceSession(user, dto.device, meta);
+        if (isFailure(session)) return session;
 
-        return Result.ok({
-            token,
-            refreshToken,
-            user: {
-                id: user.id,
-                email: user.email,
-                name: user.name,
-                role: user.role,
-                phoneNumber: user.phoneNumber,
-                enrolledCourseIds: user.enrolledCourseIds
-            },
-        });
+        return Result.ok(await issueTokens(user, session.sid));
     }
 
     static async getUser(userId: string): Promise<Result<UserDto>> {
@@ -322,8 +370,8 @@ export class AuthReducer {
         return result;
     }
 
-    static async refresh(refreshToken: string) {
-        const { verifyRefreshToken, signToken, signRefreshToken, createRefreshTokenRecord, revokeRefreshToken } = await import('../core/jwt');
+    static async refresh(refreshToken: string): Promise<AuthResult<AuthResponse>> {
+        const { verifyRefreshToken, revokeRefreshToken } = await import('../core/jwt');
 
         const payload = await verifyRefreshToken(refreshToken);
         if (!payload) return Result.fail('Invalid refresh token');
@@ -331,24 +379,19 @@ export class AuthReducer {
         const user = await prisma.user.findUnique({ where: { id: payload.userId } });
         if (!user) return Result.fail('User not found');
 
+        if (isDeviceLimitedRole(user.role)) {
+            if (!payload.sid) {
+                await revokeRefreshToken(refreshToken);
+                return authFail(DEVICE_MESSAGES.sessionExpired, 'SESSION_EXPIRED');
+            }
+            if (!(await isDeviceSessionActive(payload.sid, user.id))) {
+                await revokeRefreshToken(refreshToken);
+                return authFail(DEVICE_MESSAGES.sessionRevoked, 'DEVICE_SESSION_REVOKED');
+            }
+        }
+
         await revokeRefreshToken(refreshToken);
-
-        const token = signToken({ userId: user.id, role: user.role });
-        const newRefreshToken = signRefreshToken({ userId: user.id, role: user.role });
-        await createRefreshTokenRecord(user.id, newRefreshToken);
-
-        return Result.ok({
-            token,
-            refreshToken: newRefreshToken,
-            user: {
-                id: user.id,
-                email: user.email,
-                name: user.name,
-                role: user.role,
-                phoneNumber: user.phoneNumber,
-                enrolledCourseIds: user.enrolledCourseIds,
-            },
-        });
+        return Result.ok(await issueTokens(user, payload.sid));
     }
 
     private static generateOtp(): string {

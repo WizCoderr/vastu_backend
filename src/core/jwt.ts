@@ -3,15 +3,18 @@ import jwt from 'jsonwebtoken';
 import { prisma } from './prisma';
 import { config } from './config';
 
-interface TokenPayload {
+export interface TokenPayload {
   userId: string;
   role: string;
+  /** UserDevice.id of the student's device session (absent for admin/instructor). */
+  sid?: string;
 }
 
 const tokenBlacklist = new Set<string>();
 
 export const signToken = (payload: TokenPayload): string => {
-  return jwt.sign(payload, config.jwtSecret, {
+  // jti keeps tokens unique, so a fresh login never matches a token blacklisted at logout in the same second.
+  return jwt.sign({ ...payload, jti: randomBytes(8).toString('hex') }, config.jwtSecret, {
     expiresIn: `${config.jwt.accessTtlMinutes}m`,
   });
 };
@@ -24,13 +27,17 @@ export const signRefreshToken = (payload: TokenPayload): string => {
   );
 };
 
-export async function createRefreshTokenRecord(userId: string, rawToken: string) {
+export async function createRefreshTokenRecord(
+  userId: string,
+  rawToken: string,
+  deviceSessionId?: string,
+) {
   const tokenHash = createHash('sha256').update(rawToken).digest('hex');
   const expiresAt = new Date(Date.now() + config.jwt.refreshTtlDays * 24 * 60 * 60 * 1000);
 
   try {
     await prisma.refreshToken.create({
-      data: { userId, tokenHash, expiresAt },
+      data: { userId, tokenHash, expiresAt, deviceSessionId: deviceSessionId ?? null },
     });
   } catch (error: unknown) {
     const code = (error as { code?: string })?.code;
@@ -50,6 +57,7 @@ export async function revokeRefreshToken(rawToken: string) {
   });
 }
 
+/** Returns the payload (with `sid` taken from the stored record) if the refresh token is valid and unrevoked. */
 export async function verifyRefreshToken(rawToken: string): Promise<TokenPayload | null> {
   try {
     const payload = jwt.verify(
@@ -67,7 +75,12 @@ export async function verifyRefreshToken(rawToken: string): Promise<TokenPayload
       },
     });
 
-    return record ? payload : null;
+    if (!record) return null;
+    return {
+      userId: payload.userId,
+      role: payload.role,
+      sid: record.deviceSessionId ?? undefined,
+    };
   } catch {
     return null;
   }

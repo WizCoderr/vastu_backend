@@ -32,6 +32,7 @@ model User {
   studentPayments     StudentPayment[]
   deviceTokens        DeviceToken[]
   notificationLogs    NotificationLog[]
+  devices             UserDevice[]
 
   cart         Cart?
   orders       Order[]
@@ -44,17 +45,60 @@ model User {
 }
 
 model RefreshToken {
-  id        String    @id @default(uuid()) @map("_id")
-  userId    String
-  tokenHash String    @unique
-  expiresAt DateTime
-  revokedAt DateTime?
-  createdAt DateTime  @default(now())
+  id              String    @id @default(uuid()) @map("_id")
+  userId          String
+  tokenHash       String    @unique
+  /// UserDevice.id this token belongs to (null for admin/instructor sessions)
+  deviceSessionId String?
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  createdAt       DateTime  @default(now())
 
   user User @relation(fields: [userId], references: [id])
 
   @@index([userId])
   @@index([expiresAt])
+  @@index([deviceSessionId])
+}
+
+//////////////////////////////////////////////////////
+// LOGIN DEVICES (1 website + 1 app per student)
+//////////////////////////////////////////////////////
+
+enum DevicePlatform {
+  WEB
+  APP
+}
+
+enum DeviceStatus {
+  ACTIVE // holds the user's slot for this platform
+  PENDING // new device waiting for admin approval
+  REVOKED // was active, replaced or removed by an admin
+  REJECTED // request declined by an admin
+}
+
+model UserDevice {
+  id           String         @id @default(uuid()) @map("_id")
+  userId       String
+  platform     DevicePlatform
+  /// Random ID generated and stored by the client (browser localStorage / app storage)
+  deviceId     String
+  deviceName   String?
+  userAgent    String?
+  ipAddress    String?
+  status       DeviceStatus
+  lastSeenAt   DateTime       @default(now())
+  approvedAt   DateTime?
+  approvedById String?
+  revokedAt    DateTime?
+  revokedById  String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, platform, status])
+  @@index([status, createdAt])
 }
 
 model PasswordResetToken {
@@ -531,6 +575,7 @@ enum TelegramNotificationType {
   LOW_STOCK
   ORDER_CONFIRMATION
   ORDER_STATUS
+  DEVICE_REQUEST
 }
 
 enum TelegramNotificationStatus {

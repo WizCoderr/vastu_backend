@@ -66,6 +66,8 @@ export const config = {
     telegram: {
         botToken: trimEnv(process.env.TELEGRAM_BOT_TOKEN) || '',
         adminChatId: trimEnv(process.env.TELEGRAM_ADMIN_CHAT_ID) || '',
+        /** Linked from admin alerts (e.g. device requests). */
+        adminPanelUrl: (trimEnv(process.env.ADMIN_PANEL_URL) || 'https://admin.vastuarunsharma.com').replace(/\/$/, ''),
         get enabled() {
             return process.env.TELEGRAM_ENABLED !== 'false' && !!this.botToken;
         },

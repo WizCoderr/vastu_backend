@@ -11,6 +11,30 @@ const escapeHtml = (value: string): string =>
 const inr = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
 
 export const TelegramMessages = {
+  deviceRequest(params: {
+    studentName: string | null;
+    studentEmail: string;
+    studentPhone: string;
+    platform: 'WEB' | 'APP';
+    newDeviceName: string | null;
+    currentDeviceName: string | null;
+    ipAddress: string | null;
+    reviewUrl: string;
+  }): string {
+    const platform = params.platform === 'WEB' ? 'website' : 'mobile app';
+    const ip = params.ipAddress ? ` (IP ${escapeHtml(params.ipAddress)})` : '';
+    return (
+      `<b>New device login request</b>\n` +
+      `${escapeHtml(params.studentName || 'Unnamed student')}\n` +
+      `${escapeHtml(params.studentEmail)} · ${escapeHtml(params.studentPhone)}\n` +
+      `Wants to log in on the ${platform}:\n` +
+      `New: ${escapeHtml(params.newDeviceName || 'Unknown device')}${ip}\n` +
+      `Current: ${escapeHtml(params.currentDeviceName || 'Unknown device')}\n` +
+      `Approving logs out the current device.\n` +
+      `Use the buttons below, or <a href="${escapeHtml(params.reviewUrl)}">review in the admin panel</a>.`
+    );
+  },
+
   newOrder(params: {
     orderId: string;
     totalAmount: number;
