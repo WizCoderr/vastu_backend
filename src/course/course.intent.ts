@@ -30,7 +30,7 @@ export class CourseIntent {
         const userId = req.user?.userId;
 
         logger.info('CourseIntent.getCourse: Fetching course details', { courseId: id, userId: userId || 'public' });
-        const result = await CourseReducer.getCourseDetail(id, userId);
+        const result = await CourseReducer.getCourseDetail(id, userId, req.user?.role);
 
         if (result.success) {
             return res.json(result);

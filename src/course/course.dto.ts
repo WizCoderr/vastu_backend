@@ -3,7 +3,8 @@ import { z } from 'zod';
 export interface LectureDto {
     id: string;
     title: string;
-    videoUrl: string;
+    // Omitted when the caller may not watch the course (not enrolled, instructor or admin, and not free)
+    videoUrl?: string;
     videoProvider?: string | null;
     freePreview?: boolean;
 }

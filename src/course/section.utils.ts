@@ -46,19 +46,29 @@ type SectionWithRelations = {
     }>;
 };
 
+/**
+ * Maps sections and lectures for a course response.
+ * Pass `null` as `signVideoUrl` for callers who may not watch the course: lectures then carry
+ * no `videoUrl` at all, and nothing is signed.
+ */
 export async function mapCourseSections(
     sections: SectionWithRelations[],
-    signVideoUrl: (lecture: SectionWithRelations['lectures'][number]) => Promise<string>
+    signVideoUrl: ((lecture: SectionWithRelations['lectures'][number]) => Promise<string>) | null
 ) {
     return Promise.all(
         sortSectionsByOrder(sections).map(async (section, i) => {
             const oneBasedIndex = i + 1;
-            const lectures = await Promise.all(section.lectures.map(async (l) => ({
-                id: l.id,
-                title: l.title,
-                videoUrl: l.s3Key ? await signVideoUrl(l).catch(() => l.videoUrl) : l.videoUrl,
-                videoProvider: l.videoProvider,
-            })));
+            const lectures = await Promise.all(section.lectures.map(async (l) => {
+                if (!signVideoUrl) {
+                    return { id: l.id, title: l.title, videoProvider: l.videoProvider };
+                }
+                return {
+                    id: l.id,
+                    title: l.title,
+                    videoUrl: l.s3Key ? await signVideoUrl(l).catch(() => l.videoUrl) : l.videoUrl,
+                    videoProvider: l.videoProvider,
+                };
+            }));
 
             const liveClasses = section.liveClasses?.map((lc) => ({
                 id: lc.id,

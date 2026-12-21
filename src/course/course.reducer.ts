@@ -2,6 +2,7 @@ import { prisma } from "../core/prisma";
 import { Result } from '../core/result';
 import { CourseDto } from './course.dto';
 import { mapCourseSections, sectionOrderBy, sortSectionsByOrder, withSectionIndex } from './section.utils';
+import { courseAccessDenial, hasCourseAccess } from './course.access';
 
 export class CourseReducer {
     static async listCourses(): Promise<Result<CourseDto[]>> {
@@ -42,15 +43,23 @@ export class CourseReducer {
                 instructorId: c.instructorId,
                 thumbnail: await resolveThumbnailUrl(c.thumbnail, c.s3Key, c.s3Bucket) || c.thumbnail,
                 studentCount: await prisma.enrollment.count({ where: { courseId: c.id } }),
-                sections: await mapCourseSections(c.sections, (l) =>
-                    resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
+                // The catalog never carries lecture video URLs for paid courses, whoever asks
+                // (it serves /api/public/courses and /api/student/courses). Players load the
+                // course detail, which checks enrollment, instructor and admin.
+                sections: await mapCourseSections(
+                    c.sections,
+                    Number(c.price) === 0
+                        ? (l) => resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
+                        : null
                 ),
+                // Likewise, PAID resource URLs are never in the catalog (empty url); the course
+                // detail returns them to enrolled students, the instructor and admins.
                 resources: await Promise.all(c.courseResources
                     .map(async (r) => ({
                         id: r.id,
                         title: r.title,
                         type: r.type,
-                        url: r.s3Key ? await resolveResourceUrl(r.s3Key, r.s3Bucket).catch(() => '') : ''
+                        url: r.s3Key && r.type !== 'PAID' ? await resolveResourceUrl(r.s3Key, r.s3Bucket).catch(() => '') : ''
                     }))
                 ),
                 liveClasses: c.liveClasses ? c.liveClasses.map(lc => ({
@@ -110,6 +119,15 @@ export class CourseReducer {
         // Map Decimal to number for DTO & resolve media URLs
         const dtos = await Promise.all(enrollments.map(async (e) => {
             const c = e.course;
+            // The course stays listed (so the student sees it and any payment due), but lecture
+            // and PAID resource URLs need live access: not overdue, course not ended.
+            const hasAccess = hasCourseAccess({
+                enrollment: e,
+                courseEndDate: c.endDate,
+                isInstructor: c.instructorId === userId,
+                now,
+            });
+            const canViewVideos = hasAccess || Number(c.price) === 0;
             return {
                 id: c.id,
                 title: c.title,
@@ -121,15 +139,20 @@ export class CourseReducer {
                 serialNumber: e.serialNumber,
                 // number of students enrolled
                 studentCount: await prisma.enrollment.count({ where: { courseId: c.id } }),
-                sections: await mapCourseSections(c.sections, (l) =>
-                    resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
+                sections: await mapCourseSections(
+                    c.sections,
+                    canViewVideos
+                        ? (l) => resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
+                        : null
                 ),
                 resources: await Promise.all(c.courseResources
                     .map(async (r) => ({
                         id: r.id,
                         title: r.title,
                         type: r.type,
-                        url: r.s3Key ? await resolveResourceUrl(r.s3Key, r.s3Bucket).catch(() => '') : ''
+                        url: r.s3Key && (r.type !== 'PAID' || hasAccess)
+                            ? await resolveResourceUrl(r.s3Key, r.s3Bucket).catch(() => '')
+                            : ''
                     }))
                 ),
                 liveClasses: c.liveClasses ? c.liveClasses.map(lc => ({
@@ -147,7 +170,7 @@ export class CourseReducer {
         return Result.ok(dtos);
     }
 
-    static async getCourseDetail(courseId: string, userId?: string): Promise<Result<CourseDto>> {
+    static async getCourseDetail(courseId: string, userId?: string, role?: string): Promise<Result<CourseDto>> {
         const course = await prisma.course.findUnique({
             where: { id: courseId },
             include: {
@@ -182,12 +205,29 @@ export class CourseReducer {
         const { resolveThumbnailUrl, resolveResourceUrl, resolveMediaUrl } = await import('../core/cloudinaryService');
         const signedThumbnail = await resolveThumbnailUrl(course.thumbnail, course.s3Key, course.s3Bucket) || course.thumbnail;
 
-        const sectionsWithSignedUrls = await mapCourseSections(course.sections, (l) =>
-            resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
+        // Lecture video URLs only go to callers who may watch: students with live access (enrolled,
+        // not expired, no payment overdue, course not ended), the course's instructor, admins, or
+        // anyone when the course is free. Others get id, title and videoProvider per lecture, and
+        // nothing is signed for them. isEnrolled below still reports the enrollment itself.
+        const isFree = Number(course.price) === 0;
+        const isInstructor = !!userId && course.instructorId === userId;
+        const isAdmin = role === 'admin';
+        const hasAccess = hasCourseAccess({ enrollment, courseEndDate: course.endDate, isAdmin, isInstructor });
+        const canViewVideos = isFree || hasAccess;
+
+        const sectionsWithSignedUrls = await mapCourseSections(
+            course.sections,
+            canViewVideos
+                ? (l) => resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
+                : null
         );
 
+        // PAID resources need live access (or instructor/admin) even in a free course, matching the
+        // app's lock on them. Locked resources keep id, title and type with an empty url.
+        const canViewPaidResources = hasAccess;
+
         const resources = await Promise.all(course.courseResources.map(async (r) => {
-            const url = r.s3Key
+            const url = r.s3Key && (r.type !== 'PAID' || canViewPaidResources)
                 ? await resolveResourceUrl(r.s3Key, r.s3Bucket).catch(() => '')
                 : '';
 
@@ -238,6 +278,17 @@ export class CourseReducer {
             return Result.fail('Access denied: You are not enrolled in this course');
         }
 
+        // The curriculum (structure and progress) stays available to anyone enrolled, but lecture
+        // URLs and the fields that rebuild them need live access, or a free course.
+        const course = await prisma.course.findUnique({
+            where: { id: courseId },
+            select: { price: true, endDate: true, instructorId: true },
+        });
+        const canViewVideos = !!course && (
+            Number(course.price) === 0 ||
+            hasCourseAccess({ enrollment, courseEndDate: course.endDate, isInstructor: course.instructorId === userId })
+        );
+
         const sections = await prisma.section.findMany({
             where: { courseId },
             orderBy: sectionOrderBy,
@@ -258,12 +309,18 @@ export class CourseReducer {
             sortSectionsByOrder(sections).map(async (s, i) =>
                 withSectionIndex({
                     ...s,
-                    lectures: await Promise.all(s.lectures.map(async (l) => ({
-                        ...l,
-                        videoUrl: l.s3Key
-                            ? await resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
-                            : l.videoUrl,
-                    }))),
+                    lectures: await Promise.all(s.lectures.map(async (l) => {
+                        if (!canViewVideos) {
+                            const { videoUrl: _v, s3Key: _k, s3Bucket: _b, muxAssetId: _a, muxPlaybackId: _p, ...rest } = l;
+                            return rest;
+                        }
+                        return {
+                            ...l,
+                            videoUrl: l.s3Key
+                                ? await resolveMediaUrl(l.videoUrl, l.s3Key, l.s3Bucket, 'video').then((url) => url || l.videoUrl)
+                                : l.videoUrl,
+                        };
+                    })),
                 }, i + 1)
             )
         );
@@ -281,31 +338,14 @@ export class CourseReducer {
             return Result.fail('Lecture not found');
         }
 
-        const enrollments = lecture.section.course.enrollments;
-        const isInstructor = lecture.section.course.instructorId === userId;
-        const isAdmin = role === 'admin';
-        const courseEndDate = lecture.section.course.endDate;
-        const now = new Date();
-
-        if (enrollments.length === 0 && !isInstructor && !isAdmin) {
-            return Result.fail('You are not enrolled in this course');
-        }
-
-        if (enrollments.length > 0) {
-            const enrollment = enrollments[0];
-            
-            // Check for explicit expiration
-            if (enrollment.expiresAt && now > enrollment.expiresAt && !isAdmin && !isInstructor) {
-                return Result.fail('Access denied: Your access to this course has expired.');
-            }
-
-            if (enrollment.status === 'PAYMENT_DUE') {
-                 return Result.fail('Access restricted: Payment overdue. Please complete your pending payment.');
-            }
-        }
-
-        if (courseEndDate && now > courseEndDate && !isAdmin && !isInstructor) {
-            return Result.fail('Access denied: This course has expired.');
+        const denial = courseAccessDenial({
+            enrollment: lecture.section.course.enrollments[0],
+            courseEndDate: lecture.section.course.endDate,
+            isAdmin: role === 'admin',
+            isInstructor: lecture.section.course.instructorId === userId,
+        });
+        if (denial) {
+            return Result.fail(denial);
         }
 
         return Result.ok(lecture);
