@@ -47,12 +47,18 @@ process.on('SIGTERM', () => void shutdown('SIGTERM'));
 process.on('SIGINT', () => void shutdown('SIGINT'));
 
 const startServer = () => {
-    app.listen(config.port, () => {
-        logger.info(`Server started on port ${config.port}`, {
+    const onListening = () => {
+        logger.info(`Server started on ${config.host ?? '*'}:${config.port}`, {
             processRole: coreConfig.process.role,
             paymentWorkers: shouldRunPaymentWorkers(),
         });
-    });
+    };
+    // In production HOST=127.0.0.1 (set by PM2) keeps the API reachable only through nginx.
+    if (config.host) {
+        app.listen(Number(config.port), config.host, onListening);
+    } else {
+        app.listen(config.port, onListening);
+    }
 };
 
 if (coreConfig.process.role === 'worker') {

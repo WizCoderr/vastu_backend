@@ -15,7 +15,13 @@ function createLogger(filename: string) {
       winston.format.json(),
     ),
     transports: [
-      new winston.transports.File({ filename: path.join(LOG_DIR, filename) }),
+      // Capped so the logs can't fill the disk: 5 files x 10 MB, oldest dropped.
+      new winston.transports.File({
+        filename: path.join(LOG_DIR, filename),
+        maxsize: 10 * 1024 * 1024,
+        maxFiles: 5,
+        tailable: true,
+      }),
       ...(process.env.NODE_ENV !== 'production'
         ? [new winston.transports.Console({ format: winston.format.simple() })]
         : []),
