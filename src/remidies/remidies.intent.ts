@@ -1,8 +1,7 @@
 import * as reducer from './remidies.reducer';
 import { OrderStatus, DiscountType, BulkTierType, CouponProductScope, PaymentProvider } from '../generated/prisma/client';
 import { StockService } from '../stock/stock.service';
-import { WhatsAppService, buildWaMeUrl } from '../notification/whatsapp.service';
-import { WhatsAppMessages } from '../notification/whatsapp.messages';
+import { buildWaMeUrl, couponShareMessage } from './coupon-share';
 import { TelegramService } from '../notification/telegram.service';
 import { TelegramMessages } from '../notification/telegram.messages';
 
@@ -901,6 +900,35 @@ export const deactivateCoupon = async (id: string) => {
   return coupon ? formatCouponResponse(coupon) : null;
 };
 
+
+/**
+ * How a coupon grant reaches the customer: a wa.me link the admin opens to send
+ * the pre-filled message from their own WhatsApp. Also returned when the user
+ * already holds an unused grant, so the admin can re-send the same code.
+ */
+export type CouponShareStatus = 'link' | 'no_phone';
+
+const couponShareFor = (
+  coupon: { code: string; discountType: DiscountType; discountValue: unknown; expiresAt: Date | null },
+  user: { name: string | null; phoneNumber: string | null },
+): { share: CouponShareStatus; waMeUrl?: string } => {
+  const phone = user.phoneNumber?.trim() || '';
+  if (!phone) return { share: 'no_phone' };
+  const discountLabel =
+    coupon.discountType === DiscountType.PERCENTAGE
+      ? `${Number(coupon.discountValue)}% off`
+      : `₹${Number(coupon.discountValue).toLocaleString('en-IN')} off`;
+  const message = couponShareMessage({
+    code: coupon.code,
+    couponName: (coupon as { name?: string | null }).name,
+    description: (coupon as { description?: string | null }).description,
+    discountLabel,
+    expiresAt: coupon.expiresAt,
+    userName: user.name,
+  });
+  return { share: 'link', waMeUrl: buildWaMeUrl(phone, message) };
+};
+
 export const sendCouponToUsers = async (couponId: string, userIds: string[]) => {
   const coupon = await reducer.getCouponById(couponId);
   if (!coupon) throw new Error('Coupon not found');
@@ -929,57 +957,19 @@ export const sendCouponToUsers = async (couponId: string, userIds: string[]) => 
     phoneNumber: string | null;
     grantId: string;
     alreadyActive: boolean;
-    whatsapp: 'queued' | 'no_phone' | 'skipped_existing' | 'fallback_link';
+    share: CouponShareStatus;
     waMeUrl?: string;
   }> = [];
 
   for (const { grant, alreadyActive } of grantResults) {
     const user = usersById.get(grant.userId)!;
-    const phone = user.phoneNumber?.trim() || '';
-
-    let whatsapp: 'queued' | 'no_phone' | 'skipped_existing' | 'fallback_link' = 'queued';
-    let waMeUrl: string | undefined;
-
-    if (alreadyActive) {
-      whatsapp = 'skipped_existing';
-    } else if (!phone) {
-      whatsapp = 'no_phone';
-    } else {
-      const discountLabel =
-        coupon.discountType === DiscountType.PERCENTAGE
-          ? `${Number(coupon.discountValue)}% off`
-          : `₹${Number(coupon.discountValue).toLocaleString('en-IN')} off`;
-
-      const message = WhatsAppMessages.couponGrant({
-        code: coupon.code,
-        couponName: (coupon as { name?: string | null }).name,
-        description: (coupon as { description?: string | null }).description,
-        discountLabel,
-        expiresAt: coupon.expiresAt,
-        userName: user.name,
-      });
-
-      await WhatsAppService.queueNotification({
-        type: 'COUPON_GRANT',
-        recipientPhone: phone,
-        message,
-        referenceId: grant.id,
-      });
-
-      if (!WhatsAppService.isConnected()) {
-        whatsapp = 'fallback_link';
-        waMeUrl = buildWaMeUrl(phone, message);
-      }
-    }
-
     results.push({
       userId: user.id,
       name: user.name,
-      phoneNumber: phone || null,
+      phoneNumber: user.phoneNumber?.trim() || null,
       grantId: grant.id,
       alreadyActive,
-      whatsapp,
-      waMeUrl,
+      ...couponShareFor(coupon, user),
     });
   }
 
@@ -993,8 +983,8 @@ export const sendCouponToUsers = async (couponId: string, userIds: string[]) => 
       total: results.length,
       newlyGranted: results.filter((r) => !r.alreadyActive).length,
       alreadyActive: results.filter((r) => r.alreadyActive).length,
-      whatsappQueued: results.filter((r) => r.whatsapp === 'queued').length,
-      noPhone: results.filter((r) => r.whatsapp === 'no_phone').length,
+      linksReady: results.filter((r) => r.share === 'link').length,
+      noPhone: results.filter((r) => r.share === 'no_phone').length,
     },
   };
 };
@@ -1020,42 +1010,6 @@ export const shareCouponByPhone = async (couponId: string, phoneNumber: string) 
   const [grantResult] = await reducer.createCouponGrants(couponId, [user.id]);
   const { grant, alreadyActive } = grantResult;
 
-  let whatsapp: 'queued' | 'no_phone' | 'skipped_existing' | 'fallback_link' = 'queued';
-  let waMeUrl: string | undefined;
-  const phone = user.phoneNumber?.trim() || '';
-
-  if (alreadyActive) {
-    whatsapp = 'skipped_existing';
-  } else if (!phone) {
-    whatsapp = 'no_phone';
-  } else {
-    const discountLabel =
-      coupon.discountType === DiscountType.PERCENTAGE
-        ? `${Number(coupon.discountValue)}% off`
-        : `₹${Number(coupon.discountValue).toLocaleString('en-IN')} off`;
-
-    const message = WhatsAppMessages.couponGrant({
-      code: coupon.code,
-      couponName: (coupon as { name?: string | null }).name,
-      description: (coupon as { description?: string | null }).description,
-      discountLabel,
-      expiresAt: coupon.expiresAt,
-      userName: user.name,
-    });
-
-    await WhatsAppService.queueNotification({
-      type: 'COUPON_GRANT',
-      recipientPhone: phone,
-      message,
-      referenceId: grant.id,
-    });
-
-    if (!WhatsAppService.isConnected()) {
-      whatsapp = 'fallback_link';
-      waMeUrl = buildWaMeUrl(phone, message);
-    }
-  }
-
   const refreshed = await reducer.getCouponById(couponId);
 
   return {
@@ -1063,11 +1017,10 @@ export const shareCouponByPhone = async (couponId: string, phoneNumber: string) 
     result: {
       userId: user.id,
       name: user.name,
-      phoneNumber: phone || null,
+      phoneNumber: user.phoneNumber?.trim() || null,
       grantId: grant.id,
       alreadyActive,
-      whatsapp,
-      waMeUrl,
+      ...couponShareFor(coupon, user),
     },
   };
 };
