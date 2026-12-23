@@ -60,56 +60,17 @@
       "norm_label": "deploy.sh script"
     },
     {
-      "label": "up.sh",
+      "label": "PATH",
       "file_type": "code",
-      "source_file": "deploy/up.sh",
-      "source_location": "L1",
+      "source_file": "deploy.sh",
+      "source_location": "L9",
       "metadata": {
         "language": "bash",
-        "kind": "file"
+        "kind": "code"
       },
-      "id": "deploy_up",
-      "community": 136,
-      "norm_label": "up.sh"
-    },
-    {
-      "label": "up.sh script",
-      "file_type": "code",
-      "source_file": "deploy/up.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "id": "users_wizcoderr_developer_vastu_backend_deploy_up_sh__entry",
-      "community": 136,
-      "norm_label": "up.sh script"
-    },
-    {
-      "label": "entrypoint-api.sh",
-      "file_type": "code",
-      "source_file": "docker/entrypoint-api.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "file"
-      },
-      "id": "docker_entrypoint_api",
-      "community": 137,
-      "norm_label": "entrypoint-api.sh"
-    },
-    {
-      "label": "entrypoint-api.sh script",
-      "file_type": "code",
-      "source_file": "docker/entrypoint-api.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "id": "users_wizcoderr_developer_vastu_backend_docker_entrypoint_api_sh__entry",
-      "community": 137,
-      "norm_label": "entrypoint-api.sh script"
+      "id": "deploy_path",
+      "community": 135,
+      "norm_label": "path"
     },
     {
       "label": "upi-payments.postman_collection.json",
@@ -865,6 +826,45 @@
       "norm_label": "upsert_a_record()"
     },
     {
+      "label": "start-api.sh",
+      "file_type": "code",
+      "source_file": "scripts/start-api.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "id": "scripts_start_api",
+      "community": 148,
+      "norm_label": "start-api.sh"
+    },
+    {
+      "label": "start-api.sh script",
+      "file_type": "code",
+      "source_file": "scripts/start-api.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "id": "users_wizcoderr_developer_vastu_backend_scripts_start_api_sh__entry",
+      "community": 148,
+      "norm_label": "start-api.sh script"
+    },
+    {
+      "label": "PATH",
+      "file_type": "code",
+      "source_file": "scripts/start-api.sh",
+      "source_location": "L6",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "id": "scripts_start_api_path",
+      "community": 148,
+      "norm_label": "path"
+    },
+    {
       "label": "verify-api-dns.sh",
       "file_type": "code",
       "source_file": "scripts/verify-api-dns.sh",
@@ -1202,7 +1202,7 @@
       "source_file": "src/auth/auth.dto.ts",
       "source_location": "L45",
       "id": "auth_auth_dto_logindto",
-      "community": 27,
+      "community": 22,
       "norm_label": "logindto"
     },
     {
@@ -1211,7 +1211,7 @@
       "source_file": "src/auth/auth.dto.ts",
       "source_location": "L46",
       "id": "auth_auth_dto_forgotpassworddto",
-      "community": 107,
+      "community": 27,
       "norm_label": "forgotpassworddto"
     },
     {
@@ -1247,7 +1247,7 @@
       "source_file": "src/auth/auth.dto.ts",
       "source_location": "L59",
       "id": "auth_auth_dto_authresponse",
-      "community": 22,
+      "community": 137,
       "norm_label": "authresponse"
     },
     {
@@ -1544,7 +1544,7 @@
       "source_file": "src/auth/auth.reducer.ts",
       "source_location": "L373",
       "id": "auth_auth_reducer_authreducer_refresh",
-      "community": 22,
+      "community": 137,
       "norm_label": ".refresh()"
     },
     {
@@ -1571,7 +1571,7 @@
       "source_file": "src/config/index.ts",
       "source_location": "L1",
       "id": "config_index",
-      "community": 14,
+      "community": 57,
       "norm_label": "index.ts"
     },
     {
@@ -1580,7 +1580,7 @@
       "source_file": "src/config/index.ts",
       "source_location": "L5",
       "id": "config_index_config",
-      "community": 14,
+      "community": 57,
       "norm_label": "config"
     },
     {
@@ -1614,7 +1614,7 @@
       "label": "paymentLogger",
       "file_type": "code",
       "source_file": "src/config/logger.ts",
-      "source_location": "L26",
+      "source_location": "L32",
       "id": "config_logger_paymentlogger",
       "community": 115,
       "norm_label": "paymentlogger"
@@ -1623,7 +1623,7 @@
       "label": "auditLogger",
       "file_type": "code",
       "source_file": "src/config/logger.ts",
-      "source_location": "L27",
+      "source_location": "L33",
       "id": "config_logger_auditlogger",
       "community": 115,
       "norm_label": "auditlogger"
@@ -1632,7 +1632,7 @@
       "label": "errorLogger",
       "file_type": "code",
       "source_file": "src/config/logger.ts",
-      "source_location": "L28",
+      "source_location": "L34",
       "id": "config_logger_errorlogger",
       "community": 115,
       "norm_label": "errorlogger"
@@ -1661,7 +1661,7 @@
       "source_file": "src/config/redis.ts",
       "source_location": "L32",
       "id": "config_redis_createredisduplicate",
-      "community": 57,
+      "community": 33,
       "norm_label": "createredisduplicate()"
     },
     {
@@ -2030,7 +2030,7 @@
       "source_file": "src/core/config.ts",
       "source_location": "L1",
       "id": "core_config",
-      "community": 33,
+      "community": 63,
       "norm_label": "config.ts"
     },
     {
@@ -2039,7 +2039,7 @@
       "source_file": "src/core/config.ts",
       "source_location": "L4",
       "id": "core_config_parseinteger",
-      "community": 33,
+      "community": 63,
       "norm_label": "parseinteger()"
     },
     {
@@ -2048,7 +2048,7 @@
       "source_file": "src/core/config.ts",
       "source_location": "L10",
       "id": "core_config_trimenv",
-      "community": 33,
+      "community": 63,
       "norm_label": "trimenv()"
     },
     {
@@ -2057,7 +2057,7 @@
       "source_file": "src/core/config.ts",
       "source_location": "L15",
       "id": "core_config_config",
-      "community": 33,
+      "community": 63,
       "norm_label": "config"
     },
     {
@@ -2066,7 +2066,7 @@
       "source_file": "src/core/jwt.ts",
       "source_location": "L1",
       "id": "core_jwt",
-      "community": 22,
+      "community": 137,
       "norm_label": "jwt.ts"
     },
     {
@@ -2075,7 +2075,7 @@
       "source_file": "src/core/jwt.ts",
       "source_location": "L6",
       "id": "core_jwt_tokenpayload",
-      "community": 22,
+      "community": 137,
       "norm_label": "tokenpayload"
     },
     {
@@ -2084,7 +2084,7 @@
       "source_file": "src/core/jwt.ts",
       "source_location": "L13",
       "id": "core_jwt_tokenblacklist",
-      "community": 22,
+      "community": 137,
       "norm_label": "tokenblacklist"
     },
     {
@@ -2120,7 +2120,7 @@
       "source_file": "src/core/jwt.ts",
       "source_location": "L52",
       "id": "core_jwt_revokerefreshtoken",
-      "community": 22,
+      "community": 137,
       "norm_label": "revokerefreshtoken()"
     },
     {
@@ -2129,7 +2129,7 @@
       "source_file": "src/core/jwt.ts",
       "source_location": "L61",
       "id": "core_jwt_verifyrefreshtoken",
-      "community": 22,
+      "community": 137,
       "norm_label": "verifyrefreshtoken()"
     },
     {
@@ -2147,7 +2147,7 @@
       "source_file": "src/core/jwt.ts",
       "source_location": "L94",
       "id": "core_jwt_istokenblacklisted",
-      "community": 22,
+      "community": 137,
       "norm_label": "istokenblacklisted()"
     },
     {
@@ -2462,7 +2462,7 @@
       "source_file": "src/core/prisma.ts",
       "source_location": "L1",
       "id": "core_prisma",
-      "community": 61,
+      "community": 12,
       "norm_label": "prisma.ts"
     },
     {
@@ -2471,7 +2471,7 @@
       "source_file": "src/core/prisma.ts",
       "source_location": "L5",
       "id": "core_prisma_interactive_tx",
-      "community": 20,
+      "community": 2,
       "norm_label": "interactive_tx"
     },
     {
@@ -2480,7 +2480,7 @@
       "source_file": "src/core/prisma.ts",
       "source_location": "L7",
       "id": "core_prisma_prisma",
-      "community": 61,
+      "community": 12,
       "norm_label": "prisma"
     },
     {
@@ -2489,7 +2489,7 @@
       "source_file": "src/core/redis.ts",
       "source_location": "L1",
       "id": "core_redis",
-      "community": 11,
+      "community": 29,
       "norm_label": "redis.ts"
     },
     {
@@ -2498,7 +2498,7 @@
       "source_file": "src/core/redis.ts",
       "source_location": "L7",
       "id": "core_redis_getredis",
-      "community": 11,
+      "community": 29,
       "norm_label": "getredis()"
     },
     {
@@ -2507,7 +2507,7 @@
       "source_file": "src/core/redis.ts",
       "source_location": "L30",
       "id": "core_redis_checkredishealth",
-      "community": 11,
+      "community": 29,
       "norm_label": "checkredishealth()"
     },
     {
@@ -2516,7 +2516,7 @@
       "source_file": "src/core/redis.ts",
       "source_location": "L41",
       "id": "core_redis_acquireredislock",
-      "community": 11,
+      "community": 29,
       "norm_label": "acquireredislock()"
     },
     {
@@ -2525,7 +2525,7 @@
       "source_file": "src/core/redis.ts",
       "source_location": "L52",
       "id": "core_redis_releaseredislock",
-      "community": 11,
+      "community": 29,
       "norm_label": "releaseredislock()"
     },
     {
@@ -2534,7 +2534,7 @@
       "source_file": "src/core/redis.ts",
       "source_location": "L58",
       "id": "core_redis_closeredis",
-      "community": 11,
+      "community": 29,
       "norm_label": "closeredis()"
     },
     {
@@ -2687,7 +2687,7 @@
       "source_file": "src/course/course.intent.ts",
       "source_location": "L1",
       "id": "course_course_intent",
-      "community": 61,
+      "community": 124,
       "norm_label": "course.intent.ts"
     },
     {
@@ -3200,7 +3200,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L1",
       "id": "device_device_service",
-      "community": 11,
+      "community": 29,
       "norm_label": "device.service.ts"
     },
     {
@@ -3209,7 +3209,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L18",
       "id": "device_device_service_unlimited_roles",
-      "community": 11,
+      "community": 29,
       "norm_label": "unlimited_roles"
     },
     {
@@ -3227,7 +3227,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L22",
       "id": "device_device_service_toplatform",
-      "community": 11,
+      "community": 29,
       "norm_label": "toplatform()"
     },
     {
@@ -3245,7 +3245,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L30",
       "id": "device_device_service_claimresult",
-      "community": 11,
+      "community": 29,
       "norm_label": "claimresult"
     },
     {
@@ -3254,7 +3254,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L35",
       "id": "device_device_service_slotlockkey",
-      "community": 11,
+      "community": 29,
       "norm_label": "slotlockkey()"
     },
     {
@@ -3263,7 +3263,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L38",
       "id": "device_device_service_withslotlock",
-      "community": 11,
+      "community": 29,
       "norm_label": "withslotlock()"
     },
     {
@@ -3272,7 +3272,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L58",
       "id": "device_device_service_trimmed",
-      "community": 11,
+      "community": 29,
       "norm_label": "trimmed()"
     },
     {
@@ -3281,7 +3281,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L66",
       "id": "device_device_service_claimdeviceslot",
-      "community": 11,
+      "community": 29,
       "norm_label": "claimdeviceslot()"
     },
     {
@@ -3290,7 +3290,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L132",
       "id": "device_device_service_notifyadminofdevicerequest",
-      "community": 11,
+      "community": 29,
       "norm_label": "notifyadminofdevicerequest()"
     },
     {
@@ -3299,7 +3299,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L163",
       "id": "device_device_service_sessioncache",
-      "community": 11,
+      "community": 29,
       "norm_label": "sessioncache"
     },
     {
@@ -3308,7 +3308,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L165",
       "id": "device_device_service_invalidatedevicesession",
-      "community": 11,
+      "community": 29,
       "norm_label": "invalidatedevicesession()"
     },
     {
@@ -3344,7 +3344,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L225",
       "id": "device_device_service_approvedevicerequest",
-      "community": 11,
+      "community": 122,
       "norm_label": "approvedevicerequest()"
     },
     {
@@ -3353,7 +3353,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L260",
       "id": "device_device_service_rejectdevicerequest",
-      "community": 11,
+      "community": 122,
       "norm_label": "rejectdevicerequest()"
     },
     {
@@ -3371,7 +3371,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L289",
       "id": "device_device_service_usersummary",
-      "community": 11,
+      "community": 29,
       "norm_label": "usersummary"
     },
     {
@@ -3407,7 +3407,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L328",
       "id": "device_device_service_toadminview",
-      "community": 11,
+      "community": 29,
       "norm_label": "toadminview()"
     },
     {
@@ -3416,7 +3416,7 @@
       "source_file": "src/device/device.service.ts",
       "source_location": "L333",
       "id": "device_device_service_toadminviewornull",
-      "community": 11,
+      "community": 29,
       "norm_label": "toadminviewornull()"
     },
     {
@@ -3425,7 +3425,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L1",
       "id": "device_device_telegram",
-      "community": 11,
+      "community": 122,
       "norm_label": "device.telegram.ts"
     },
     {
@@ -3434,7 +3434,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L14",
       "id": "device_device_telegram_action",
-      "community": 11,
+      "community": 122,
       "norm_label": "action"
     },
     {
@@ -3443,7 +3443,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L16",
       "id": "device_device_telegram_data",
-      "community": 11,
+      "community": 122,
       "norm_label": "data()"
     },
     {
@@ -3452,7 +3452,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L18",
       "id": "device_device_telegram_devicerequestkeyboard",
-      "community": 11,
+      "community": 122,
       "norm_label": "devicerequestkeyboard()"
     },
     {
@@ -3461,7 +3461,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L24",
       "id": "device_device_telegram_confirmapprovekeyboard",
-      "community": 11,
+      "community": 122,
       "norm_label": "confirmapprovekeyboard()"
     },
     {
@@ -3470,7 +3470,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L30",
       "id": "device_device_telegram_devicerequestactionresult",
-      "community": 11,
+      "community": 122,
       "norm_label": "devicerequestactionresult"
     },
     {
@@ -3479,7 +3479,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L41",
       "id": "device_device_telegram_escapehtml",
-      "community": 11,
+      "community": 122,
       "norm_label": "escapehtml()"
     },
     {
@@ -3488,7 +3488,7 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L45",
       "id": "device_device_telegram_handledevicerequestaction",
-      "community": 11,
+      "community": 122,
       "norm_label": "handledevicerequestaction()"
     },
     {
@@ -3497,7 +3497,7 @@
       "source_file": "src/enrollment/enrollment.repository.ts",
       "source_location": "L1",
       "id": "enrollment_enrollment_repository",
-      "community": 61,
+      "community": 12,
       "norm_label": "enrollment.repository.ts"
     },
     {
@@ -3506,7 +3506,7 @@
       "source_file": "src/enrollment/enrollment.repository.ts",
       "source_location": "L4",
       "id": "enrollment_enrollment_repository_coursewithpaymentplans",
-      "community": 61,
+      "community": 12,
       "norm_label": "coursewithpaymentplans"
     },
     {
@@ -3587,7 +3587,7 @@
       "source_file": "src/google-reviews/google-reviews.intent.ts",
       "source_location": "L1",
       "id": "google_reviews_google_reviews_intent",
-      "community": 34,
+      "community": 124,
       "norm_label": "google-reviews.intent.ts"
     },
     {
@@ -3596,7 +3596,7 @@
       "source_file": "src/google-reviews/google-reviews.intent.ts",
       "source_location": "L5",
       "id": "google_reviews_google_reviews_intent_googlereviewsintent",
-      "community": 34,
+      "community": 124,
       "norm_label": "googlereviewsintent"
     },
     {
@@ -3605,7 +3605,7 @@
       "source_file": "src/google-reviews/google-reviews.intent.ts",
       "source_location": "L6",
       "id": "google_reviews_google_reviews_intent_googlereviewsintent_getreviews",
-      "community": 34,
+      "community": 124,
       "norm_label": ".getreviews()"
     },
     {
@@ -3783,7 +3783,7 @@
       "label": "configuredWorkers",
       "file_type": "code",
       "source_file": "src/index.ts",
-      "source_location": "L70",
+      "source_location": "L76",
       "id": "src_index_configuredworkers",
       "community": 57,
       "norm_label": "configuredworkers"
@@ -3938,7 +3938,7 @@
       "source_file": "src/live-class/live-class.dto.ts",
       "source_location": "L18",
       "id": "live_class_live_class_dto_createliveclassdto",
-      "community": 61,
+      "community": 12,
       "norm_label": "createliveclassdto"
     },
     {
@@ -3956,7 +3956,7 @@
       "source_file": "src/live-class/live-class.dto.ts",
       "source_location": "L30",
       "id": "live_class_live_class_dto_updateliveclassdto",
-      "community": 61,
+      "community": 12,
       "norm_label": "updateliveclassdto"
     },
     {
@@ -4019,7 +4019,7 @@
       "source_file": "src/live-class/live-class.reducer.ts",
       "source_location": "L1",
       "id": "live_class_live_class_reducer",
-      "community": 61,
+      "community": 12,
       "norm_label": "live-class.reducer.ts"
     },
     {
@@ -4154,7 +4154,7 @@
       "source_file": "src/live-class/live-class.repository.ts",
       "source_location": "L1",
       "id": "live_class_live_class_repository",
-      "community": 61,
+      "community": 12,
       "norm_label": "live-class.repository.ts"
     },
     {
@@ -4172,7 +4172,7 @@
       "source_file": "src/live-class/live-class.repository.ts",
       "source_location": "L9",
       "id": "live_class_live_class_repository_liveclassrepository_create",
-      "community": 61,
+      "community": 69,
       "norm_label": ".create()"
     },
     {
@@ -4442,7 +4442,7 @@
       "source_file": "src/middleware/rate-limit.middleware.ts",
       "source_location": "L59",
       "id": "middleware_rate_limit_middleware_globalratelimit",
-      "community": 63,
+      "community": 14,
       "norm_label": "globalratelimit"
     },
     {
@@ -4496,7 +4496,7 @@
       "source_file": "src/middleware/rate-limit.middleware.ts",
       "source_location": "L97",
       "id": "middleware_rate_limit_middleware_publicratelimit",
-      "community": 34,
+      "community": 124,
       "norm_label": "publicratelimit"
     },
     {
@@ -4721,7 +4721,7 @@
       "source_file": "src/notification/index.ts",
       "source_location": "L1",
       "id": "notification_index",
-      "community": 29,
+      "community": 30,
       "norm_label": "index.ts"
     },
     {
@@ -4784,7 +4784,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L53",
       "id": "notification_notification_service_notificationservice",
-      "community": 124,
+      "community": 30,
       "norm_label": "notificationservice"
     },
     {
@@ -4793,7 +4793,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L57",
       "id": "notification_notification_service_notificationservice_sendtotokens",
-      "community": 124,
+      "community": 30,
       "norm_label": ".sendtotokens()"
     },
     {
@@ -4802,7 +4802,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L153",
       "id": "notification_notification_service_notificationservice_sanitizedatapayload",
-      "community": 124,
+      "community": 30,
       "norm_label": ".sanitizedatapayload()"
     },
     {
@@ -4811,7 +4811,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L166",
       "id": "notification_notification_service_notificationservice_sendliveclassnotification",
-      "community": 124,
+      "community": 30,
       "norm_label": ".sendliveclassnotification()"
     },
     {
@@ -4820,7 +4820,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L248",
       "id": "notification_notification_service_notificationservice_sendrecordingnotification",
-      "community": 124,
+      "community": 30,
       "norm_label": ".sendrecordingnotification()"
     },
     {
@@ -4829,7 +4829,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L329",
       "id": "notification_notification_service_notificationservice_lognotifications",
-      "community": 124,
+      "community": 30,
       "norm_label": ".lognotifications()"
     },
     {
@@ -4838,7 +4838,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L360",
       "id": "notification_notification_service_notificationservice_cleanupinvalidtokens",
-      "community": 124,
+      "community": 30,
       "norm_label": ".cleanupinvalidtokens()"
     },
     {
@@ -4847,7 +4847,7 @@
       "source_file": "src/notification/notification.service.ts",
       "source_location": "L377",
       "id": "notification_notification_service_notificationservice_sendpaymentreminder",
-      "community": 124,
+      "community": 30,
       "norm_label": ".sendpaymentreminder()"
     },
     {
@@ -4856,7 +4856,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L1",
       "id": "notification_notification_worker",
-      "community": 29,
+      "community": 30,
       "norm_label": "notification.worker.ts"
     },
     {
@@ -4865,7 +4865,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L23",
       "id": "notification_notification_worker_processliveclassnotifications",
-      "community": 29,
+      "community": 30,
       "norm_label": "processliveclassnotifications()"
     },
     {
@@ -4874,7 +4874,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L66",
       "id": "notification_notification_worker_processrecordingnotifications",
-      "community": 29,
+      "community": 30,
       "norm_label": "processrecordingnotifications()"
     },
     {
@@ -4883,7 +4883,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L111",
       "id": "notification_notification_worker_autoupdateclassstatus",
-      "community": 29,
+      "community": 30,
       "norm_label": "autoupdateclassstatus()"
     },
     {
@@ -4892,7 +4892,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L175",
       "id": "notification_notification_worker_processwhatsappnotifications",
-      "community": 29,
+      "community": 30,
       "norm_label": "processwhatsappnotifications()"
     },
     {
@@ -4901,7 +4901,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L187",
       "id": "notification_notification_worker_processtelegramnotifications",
-      "community": 29,
+      "community": 30,
       "norm_label": "processtelegramnotifications()"
     },
     {
@@ -4910,7 +4910,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L199",
       "id": "notification_notification_worker_workertick",
-      "community": 29,
+      "community": 30,
       "norm_label": "workertick()"
     },
     {
@@ -4919,7 +4919,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L247",
       "id": "notification_notification_worker_startnotificationworker",
-      "community": 29,
+      "community": 57,
       "norm_label": "startnotificationworker()"
     },
     {
@@ -4928,7 +4928,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L276",
       "id": "notification_notification_worker_stopnotificationworker",
-      "community": 29,
+      "community": 30,
       "norm_label": "stopnotificationworker()"
     },
     {
@@ -4937,7 +4937,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L287",
       "id": "notification_notification_worker_triggerworkertick",
-      "community": 29,
+      "community": 30,
       "norm_label": "triggerworkertick()"
     },
     {
@@ -4946,7 +4946,7 @@
       "source_file": "src/notification/notification.worker.ts",
       "source_location": "L294",
       "id": "notification_notification_worker_getworkerstatus",
-      "community": 29,
+      "community": 30,
       "norm_label": "getworkerstatus()"
     },
     {
@@ -4955,7 +4955,7 @@
       "source_file": "src/notification/telegram.messages.ts",
       "source_location": "L1",
       "id": "notification_telegram_messages",
-      "community": 11,
+      "community": 100,
       "norm_label": "telegram.messages.ts"
     },
     {
@@ -4964,7 +4964,7 @@
       "source_file": "src/notification/telegram.messages.ts",
       "source_location": "L3",
       "id": "notification_telegram_messages_shortid",
-      "community": 11,
+      "community": 100,
       "norm_label": "shortid()"
     },
     {
@@ -4973,7 +4973,7 @@
       "source_file": "src/notification/telegram.messages.ts",
       "source_location": "L5",
       "id": "notification_telegram_messages_escapehtml",
-      "community": 11,
+      "community": 100,
       "norm_label": "escapehtml()"
     },
     {
@@ -4982,7 +4982,7 @@
       "source_file": "src/notification/telegram.messages.ts",
       "source_location": "L11",
       "id": "notification_telegram_messages_inr",
-      "community": 11,
+      "community": 100,
       "norm_label": "inr()"
     },
     {
@@ -4991,7 +4991,7 @@
       "source_file": "src/notification/telegram.messages.ts",
       "source_location": "L13",
       "id": "notification_telegram_messages_telegrammessages",
-      "community": 11,
+      "community": 100,
       "norm_label": "telegrammessages"
     },
     {
@@ -5000,7 +5000,7 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L1",
       "id": "notification_telegram_service",
-      "community": 12,
+      "community": 100,
       "norm_label": "telegram.service.ts"
     },
     {
@@ -5009,7 +5009,7 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L18",
       "id": "notification_telegram_service_order_statuses",
-      "community": 12,
+      "community": 100,
       "norm_label": "order_statuses"
     },
     {
@@ -5018,7 +5018,7 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L20",
       "id": "notification_telegram_service_isadminchat",
-      "community": 71,
+      "community": 100,
       "norm_label": "isadminchat()"
     },
     {
@@ -5027,7 +5027,7 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L26",
       "id": "notification_telegram_service_replyhtml",
-      "community": 12,
+      "community": 100,
       "norm_label": "replyhtml()"
     },
     {
@@ -5036,7 +5036,7 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L31",
       "id": "notification_telegram_service_devicetelegram",
-      "community": 71,
+      "community": 100,
       "norm_label": "devicetelegram()"
     },
     {
@@ -5045,7 +5045,7 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L34",
       "id": "notification_telegram_service_keyboardfor",
-      "community": 71,
+      "community": 100,
       "norm_label": "keyboardfor()"
     },
     {
@@ -5108,7 +5108,7 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L300",
       "id": "notification_telegram_service_telegramservice_requireadmin",
-      "community": 71,
+      "community": 100,
       "norm_label": ".requireadmin()"
     },
     {
@@ -5171,7 +5171,7 @@
       "source_file": "src/notification/whatsapp.messages.ts",
       "source_location": "L1",
       "id": "notification_whatsapp_messages",
-      "community": 10,
+      "community": 30,
       "norm_label": "whatsapp.messages.ts"
     },
     {
@@ -5180,7 +5180,7 @@
       "source_file": "src/notification/whatsapp.messages.ts",
       "source_location": "L3",
       "id": "notification_whatsapp_messages_shortid",
-      "community": 10,
+      "community": 30,
       "norm_label": "shortid()"
     },
     {
@@ -5189,7 +5189,7 @@
       "source_file": "src/notification/whatsapp.messages.ts",
       "source_location": "L5",
       "id": "notification_whatsapp_messages_whatsappmessages",
-      "community": 10,
+      "community": 30,
       "norm_label": "whatsappmessages"
     },
     {
@@ -5432,7 +5432,7 @@
       "source_file": "src/payment/cache/payment-status.cache.ts",
       "source_location": "L1",
       "id": "cache_payment_status_cache",
-      "community": 33,
+      "community": 103,
       "norm_label": "payment-status.cache.ts"
     },
     {
@@ -5441,7 +5441,7 @@
       "source_file": "src/payment/cache/payment-status.cache.ts",
       "source_location": "L6",
       "id": "cache_payment_status_cache_cachedpaymentstatus",
-      "community": 33,
+      "community": 103,
       "norm_label": "cachedpaymentstatus"
     },
     {
@@ -5477,7 +5477,7 @@
       "source_file": "src/payment/invoice/invoice.service.ts",
       "source_location": "L1",
       "id": "invoice_invoice_service",
-      "community": 33,
+      "community": 63,
       "norm_label": "invoice.service.ts"
     },
     {
@@ -5486,7 +5486,7 @@
       "source_file": "src/payment/invoice/invoice.service.ts",
       "source_location": "L8",
       "id": "invoice_invoice_service_invoice_dir",
-      "community": 33,
+      "community": 63,
       "norm_label": "invoice_dir"
     },
     {
@@ -5495,7 +5495,7 @@
       "source_file": "src/payment/invoice/invoice.service.ts",
       "source_location": "L10",
       "id": "invoice_invoice_service_invoicenumberservice",
-      "community": 33,
+      "community": 63,
       "norm_label": "invoicenumberservice"
     },
     {
@@ -5504,7 +5504,7 @@
       "source_file": "src/payment/invoice/invoice.service.ts",
       "source_location": "L11",
       "id": "invoice_invoice_service_invoicenumberservice_nextinvoicenumber",
-      "community": 33,
+      "community": 63,
       "norm_label": ".nextinvoicenumber()"
     },
     {
@@ -5513,7 +5513,7 @@
       "source_file": "src/payment/invoice/invoice.service.ts",
       "source_location": "L28",
       "id": "invoice_invoice_service_invoiceservice",
-      "community": 33,
+      "community": 63,
       "norm_label": "invoiceservice"
     },
     {
@@ -5522,7 +5522,7 @@
       "source_file": "src/payment/invoice/invoice.service.ts",
       "source_location": "L29",
       "id": "invoice_invoice_service_invoiceservice_generateforpayment",
-      "community": 33,
+      "community": 63,
       "norm_label": ".generateforpayment()"
     },
     {
@@ -5531,7 +5531,7 @@
       "source_file": "src/payment/jobs/payment-jobs.ts",
       "source_location": "L1",
       "id": "jobs_payment_jobs",
-      "community": 57,
+      "community": 145,
       "norm_label": "payment-jobs.ts"
     },
     {
@@ -5558,7 +5558,7 @@
       "source_file": "src/payment/jobs/payment-queues.ts",
       "source_location": "L1",
       "id": "jobs_payment_queues",
-      "community": 57,
+      "community": 145,
       "norm_label": "payment-queues.ts"
     },
     {
@@ -5567,7 +5567,7 @@
       "source_file": "src/payment/jobs/payment-queues.ts",
       "source_location": "L10",
       "id": "jobs_payment_queues_getconnection",
-      "community": 57,
+      "community": 145,
       "norm_label": "getconnection()"
     },
     {
@@ -5576,7 +5576,7 @@
       "source_file": "src/payment/jobs/payment-queues.ts",
       "source_location": "L18",
       "id": "jobs_payment_queues_getpaymentverifyqueue",
-      "community": 57,
+      "community": 145,
       "norm_label": "getpaymentverifyqueue()"
     },
     {
@@ -5585,7 +5585,7 @@
       "source_file": "src/payment/jobs/payment-queues.ts",
       "source_location": "L31",
       "id": "jobs_payment_queues_getinvoicegeneratequeue",
-      "community": 57,
+      "community": 145,
       "norm_label": "getinvoicegeneratequeue()"
     },
     {
@@ -5594,7 +5594,7 @@
       "source_file": "src/payment/jobs/payment-queues.ts",
       "source_location": "L44",
       "id": "jobs_payment_queues_getreconciliationqueue",
-      "community": 57,
+      "community": 145,
       "norm_label": "getreconciliationqueue()"
     },
     {
@@ -5603,7 +5603,7 @@
       "source_file": "src/payment/jobs/payment-queues.ts",
       "source_location": "L53",
       "id": "jobs_payment_queues_enqueuepaymentverification",
-      "community": 57,
+      "community": 145,
       "norm_label": "enqueuepaymentverification()"
     },
     {
@@ -5612,7 +5612,7 @@
       "source_file": "src/payment/jobs/payment-queues.ts",
       "source_location": "L68",
       "id": "jobs_payment_queues_enqueueinvoicegeneration",
-      "community": 57,
+      "community": 145,
       "norm_label": "enqueueinvoicegeneration()"
     },
     {
@@ -5756,7 +5756,7 @@
       "source_file": "src/payment/payment.intent.ts",
       "source_location": "L1",
       "id": "payment_payment_intent",
-      "community": 5,
+      "community": 63,
       "norm_label": "payment.intent.ts"
     },
     {
@@ -6008,7 +6008,7 @@
       "source_file": "src/payment/payment.reducer.ts",
       "source_location": "L1",
       "id": "payment_payment_reducer",
-      "community": 9,
+      "community": 12,
       "norm_label": "payment.reducer.ts"
     },
     {
@@ -6557,7 +6557,7 @@
       "source_file": "src/payment/providers/provider.factory.ts",
       "source_location": "L10",
       "id": "providers_provider_factory_bankconfig",
-      "community": 4,
+      "community": 33,
       "norm_label": "bankconfig()"
     },
     {
@@ -6566,7 +6566,7 @@
       "source_file": "src/payment/providers/provider.factory.ts",
       "source_location": "L19",
       "id": "providers_provider_factory_createpaymentprovider",
-      "community": 4,
+      "community": 33,
       "norm_label": "createpaymentprovider()"
     },
     {
@@ -6575,7 +6575,7 @@
       "source_file": "src/payment/providers/provider.factory.ts",
       "source_location": "L47",
       "id": "providers_provider_factory_getpaymentprovider",
-      "community": 4,
+      "community": 33,
       "norm_label": "getpaymentprovider()"
     },
     {
@@ -6773,7 +6773,7 @@
       "source_file": "src/payment/upi/payment-ref.util.ts",
       "source_location": "L1",
       "id": "upi_payment_ref_util",
-      "community": 24,
+      "community": 33,
       "norm_label": "payment-ref.util.ts"
     },
     {
@@ -6791,7 +6791,7 @@
       "source_file": "src/payment/upi/payment-ref.util.ts",
       "source_location": "L9",
       "id": "upi_payment_ref_util_generateorderref",
-      "community": 24,
+      "community": 33,
       "norm_label": "generateorderref()"
     },
     {
@@ -6809,7 +6809,7 @@
       "source_file": "src/payment/upi/payment-ref.util.ts",
       "source_location": "L18",
       "id": "upi_payment_ref_util_ispaymentexpired",
-      "community": 24,
+      "community": 33,
       "norm_label": "ispaymentexpired()"
     },
     {
@@ -7700,7 +7700,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L33",
       "id": "remidies_remidies_intent_round2",
-      "community": 10,
+      "community": 146,
       "norm_label": "round2()"
     },
     {
@@ -7709,7 +7709,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L35",
       "id": "remidies_remidies_intent_marginpercent",
-      "community": 10,
+      "community": 146,
       "norm_label": "marginpercent()"
     },
     {
@@ -7736,7 +7736,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L63",
       "id": "remidies_remidies_intent_lineitemunitcost",
-      "community": 10,
+      "community": 146,
       "norm_label": "lineitemunitcost()"
     },
     {
@@ -7790,7 +7790,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L141",
       "id": "remidies_remidies_intent_getallproducts",
-      "community": 10,
+      "community": 146,
       "norm_label": "getallproducts()"
     },
     {
@@ -7826,7 +7826,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L176",
       "id": "remidies_remidies_intent_formatcart",
-      "community": 94,
+      "community": 147,
       "norm_label": "formatcart()"
     },
     {
@@ -7835,7 +7835,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L196",
       "id": "remidies_remidies_intent_getcart",
-      "community": 94,
+      "community": 147,
       "norm_label": "getcart()"
     },
     {
@@ -7844,7 +7844,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L204",
       "id": "remidies_remidies_intent_addtocart",
-      "community": 94,
+      "community": 147,
       "norm_label": "addtocart()"
     },
     {
@@ -7853,7 +7853,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L231",
       "id": "remidies_remidies_intent_updatecartitem",
-      "community": 94,
+      "community": 147,
       "norm_label": "updatecartitem()"
     },
     {
@@ -7862,7 +7862,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L250",
       "id": "remidies_remidies_intent_removefromcart",
-      "community": 94,
+      "community": 147,
       "norm_label": "removefromcart()"
     },
     {
@@ -8249,7 +8249,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L1322",
       "id": "remidies_remidies_intent_getdashboardstats",
-      "community": 10,
+      "community": 146,
       "norm_label": "getdashboardstats()"
     },
     {
@@ -8267,7 +8267,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L1358",
       "id": "remidies_remidies_intent_emptysoldmetrics",
-      "community": 10,
+      "community": 146,
       "norm_label": "emptysoldmetrics()"
     },
     {
@@ -8276,7 +8276,7 @@
       "source_file": "src/remidies/remidies.intent.ts",
       "source_location": "L1366",
       "id": "remidies_remidies_intent_getinventorysummary",
-      "community": 10,
+      "community": 146,
       "norm_label": "getinventorysummary()"
     },
     {
@@ -9311,7 +9311,7 @@
       "source_file": "src/routes/public.routes.ts",
       "source_location": "L1",
       "id": "routes_public_routes",
-      "community": 34,
+      "community": 124,
       "norm_label": "public.routes.ts"
     },
     {
@@ -9320,7 +9320,7 @@
       "source_file": "src/routes/public.routes.ts",
       "source_location": "L8",
       "id": "routes_public_routes_router",
-      "community": 34,
+      "community": 124,
       "norm_label": "router"
     },
     {
@@ -9680,7 +9680,7 @@
       "source_file": "src/telegram/telegram.controller.ts",
       "source_location": "L1",
       "id": "telegram_telegram_controller",
-      "community": 71,
+      "community": 136,
       "norm_label": "telegram.controller.ts"
     },
     {
@@ -9689,7 +9689,7 @@
       "source_file": "src/telegram/telegram.controller.ts",
       "source_location": "L7",
       "id": "telegram_telegram_controller_listqueryschema",
-      "community": 71,
+      "community": 136,
       "norm_label": "listqueryschema"
     },
     {
@@ -9698,7 +9698,7 @@
       "source_file": "src/telegram/telegram.controller.ts",
       "source_location": "L15",
       "id": "telegram_telegram_controller_notificationidschema",
-      "community": 71,
+      "community": 136,
       "norm_label": "notificationidschema"
     },
     {
@@ -9707,7 +9707,7 @@
       "source_file": "src/telegram/telegram.controller.ts",
       "source_location": "L19",
       "id": "telegram_telegram_controller_gettelegramstatus",
-      "community": 71,
+      "community": 136,
       "norm_label": "gettelegramstatus()"
     },
     {
@@ -9716,7 +9716,7 @@
       "source_file": "src/telegram/telegram.controller.ts",
       "source_location": "L27",
       "id": "telegram_telegram_controller_listtelegramnotifications",
-      "community": 71,
+      "community": 136,
       "norm_label": "listtelegramnotifications()"
     },
     {
@@ -9725,7 +9725,7 @@
       "source_file": "src/telegram/telegram.controller.ts",
       "source_location": "L41",
       "id": "telegram_telegram_controller_retrytelegramnotification",
-      "community": 71,
+      "community": 136,
       "norm_label": "retrytelegramnotification()"
     },
     {
@@ -9734,7 +9734,7 @@
       "source_file": "src/telegram/telegram.controller.ts",
       "source_location": "L51",
       "id": "telegram_telegram_controller_sendtesttelegramnotification",
-      "community": 71,
+      "community": 136,
       "norm_label": "sendtesttelegramnotification()"
     },
     {
@@ -9743,7 +9743,7 @@
       "source_file": "src/telegram/telegram.routes.ts",
       "source_location": "L1",
       "id": "telegram_telegram_routes",
-      "community": 71,
+      "community": 136,
       "norm_label": "telegram.routes.ts"
     },
     {
@@ -9752,7 +9752,7 @@
       "source_file": "src/telegram/telegram.routes.ts",
       "source_location": "L4",
       "id": "telegram_telegram_routes_router",
-      "community": 71,
+      "community": 136,
       "norm_label": "router"
     },
     {
@@ -9761,7 +9761,7 @@
       "source_file": "src/utils/logger.ts",
       "source_location": "L1",
       "id": "utils_logger",
-      "community": 12,
+      "community": 124,
       "norm_label": "logger.ts"
     },
     {
@@ -9770,7 +9770,7 @@
       "source_file": "src/utils/logger.ts",
       "source_location": "L3",
       "id": "utils_logger_logger",
-      "community": 12,
+      "community": 124,
       "norm_label": "logger"
     },
     {
@@ -10436,7 +10436,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L1",
       "id": "whatsapp_whatsapp_controller",
-      "community": 100,
+      "community": 30,
       "norm_label": "whatsapp.controller.ts"
     },
     {
@@ -10445,7 +10445,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L7",
       "id": "whatsapp_whatsapp_controller_notificationidschema",
-      "community": 100,
+      "community": 30,
       "norm_label": "notificationidschema"
     },
     {
@@ -10454,7 +10454,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L11",
       "id": "whatsapp_whatsapp_controller_listqueryschema",
-      "community": 100,
+      "community": 30,
       "norm_label": "listqueryschema"
     },
     {
@@ -10463,7 +10463,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L19",
       "id": "whatsapp_whatsapp_controller_getwhatsappstatus",
-      "community": 100,
+      "community": 30,
       "norm_label": "getwhatsappstatus()"
     },
     {
@@ -10472,7 +10472,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L27",
       "id": "whatsapp_whatsapp_controller_getwhatsappqr",
-      "community": 100,
+      "community": 30,
       "norm_label": "getwhatsappqr()"
     },
     {
@@ -10481,7 +10481,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L36",
       "id": "whatsapp_whatsapp_controller_getpendingwhatsappnotifications",
-      "community": 100,
+      "community": 30,
       "norm_label": "getpendingwhatsappnotifications()"
     },
     {
@@ -10490,7 +10490,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L45",
       "id": "whatsapp_whatsapp_controller_listwhatsappnotifications",
-      "community": 100,
+      "community": 30,
       "norm_label": "listwhatsappnotifications()"
     },
     {
@@ -10499,7 +10499,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L59",
       "id": "whatsapp_whatsapp_controller_retrywhatsappnotification",
-      "community": 100,
+      "community": 30,
       "norm_label": "retrywhatsappnotification()"
     },
     {
@@ -10508,7 +10508,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L69",
       "id": "whatsapp_whatsapp_controller_reconnectwhatsapp",
-      "community": 100,
+      "community": 30,
       "norm_label": "reconnectwhatsapp()"
     },
     {
@@ -10517,7 +10517,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L81",
       "id": "whatsapp_whatsapp_controller_initwhatsapp",
-      "community": 100,
+      "community": 30,
       "norm_label": "initwhatsapp()"
     },
     {
@@ -10526,7 +10526,7 @@
       "source_file": "src/whatsapp/whatsapp.controller.ts",
       "source_location": "L95",
       "id": "whatsapp_whatsapp_controller_sendtestnotification",
-      "community": 100,
+      "community": 30,
       "norm_label": "sendtestnotification()"
     },
     {
@@ -10535,7 +10535,7 @@
       "source_file": "src/whatsapp/whatsapp.routes.ts",
       "source_location": "L1",
       "id": "whatsapp_whatsapp_routes",
-      "community": 100,
+      "community": 30,
       "norm_label": "whatsapp.routes.ts"
     },
     {
@@ -10544,7 +10544,7 @@
       "source_file": "src/whatsapp/whatsapp.routes.ts",
       "source_location": "L4",
       "id": "whatsapp_whatsapp_routes_router",
-      "community": 100,
+      "community": 30,
       "norm_label": "router"
     },
     {
@@ -11178,166 +11178,121 @@
       "norm_label": "deployment-guide.md"
     },
     {
-      "label": "Production Deployment Guide (Ubuntu 24.04)",
+      "label": "Production deployment (PM2 + nginx, no Docker)",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
       "source_location": "L1",
-      "id": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "id": "docs_deployment_guide_production_deployment_pm2_nginx_no_docker",
       "community": 108,
-      "norm_label": "production deployment guide (ubuntu 24.04)"
+      "norm_label": "production deployment (pm2 + nginx, no docker)"
     },
     {
-      "label": "Stack",
+      "label": "1. One-time server setup",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L3",
-      "id": "docs_deployment_guide_stack",
+      "source_location": "L17",
+      "id": "docs_deployment_guide_1_one_time_server_setup",
       "community": 108,
-      "norm_label": "stack"
+      "norm_label": "1. one-time server setup"
     },
     {
-      "label": "1. Server setup",
+      "label": "Runtimes",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L11",
-      "id": "docs_deployment_guide_1_server_setup",
+      "source_location": "L21",
+      "id": "docs_deployment_guide_runtimes",
       "community": 108,
-      "norm_label": "1. server setup"
+      "norm_label": "runtimes"
     },
     {
-      "label": "2. Database",
+      "label": "Chromium (only for the WhatsApp client)",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L19",
-      "id": "docs_deployment_guide_2_database",
+      "source_location": "L41",
+      "id": "docs_deployment_guide_chromium_only_for_the_whatsapp_client",
       "community": 108,
-      "norm_label": "2. database"
+      "norm_label": "chromium (only for the whatsapp client)"
     },
     {
-      "label": "3. Deploy backend",
+      "label": "Folders for the two static sites",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L26",
-      "id": "docs_deployment_guide_3_deploy_backend",
+      "source_location": "L53",
+      "id": "docs_deployment_guide_folders_for_the_two_static_sites",
       "community": 108,
-      "norm_label": "3. deploy backend"
+      "norm_label": "folders for the two static sites"
     },
     {
-      "label": "4. PM2",
+      "label": "2. Moving from Docker (one time)",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L38",
-      "id": "docs_deployment_guide_4_pm2",
+      "source_location": "L68",
+      "id": "docs_deployment_guide_2_moving_from_docker_one_time",
       "community": 108,
-      "norm_label": "4. pm2"
+      "norm_label": "2. moving from docker (one time)"
     },
     {
-      "label": "5. Nginx",
-      "file_type": "document",
-      "source_file": "docs/deployment-guide.md",
-      "source_location": "L47",
-      "id": "docs_deployment_guide_5_nginx",
-      "community": 108,
-      "norm_label": "5. nginx"
-    },
-    {
-      "label": "6. Docker alternative",
+      "label": "2a. Look before deleting",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
       "source_location": "L72",
-      "id": "docs_deployment_guide_6_docker_alternative",
+      "id": "docs_deployment_guide_2a_look_before_deleting",
       "community": 108,
-      "norm_label": "6. docker alternative"
+      "norm_label": "2a. look before deleting"
     },
     {
-      "label": "7. Health checks",
+      "label": "2b. Build the two sites while the old containers keep serving",
       "file_type": "document",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L78",
-      "id": "docs_deployment_guide_7_health_checks",
+      "source_location": "L91",
+      "id": "docs_deployment_guide_2b_build_the_two_sites_while_the_old_containers_keep_serving",
       "community": 108,
-      "norm_label": "7. health checks"
+      "norm_label": "2b. build the two sites while the old containers keep serving"
     },
     {
-      "label": "docker.md",
+      "label": "2c. Switch nginx to the new configs",
       "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L1",
-      "id": "docs_docker",
-      "community": 112,
-      "norm_label": "docker.md"
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L98",
+      "id": "docs_deployment_guide_2c_switch_nginx_to_the_new_configs",
+      "community": 108,
+      "norm_label": "2c. switch nginx to the new configs"
     },
     {
-      "label": "Docker containerization",
+      "label": "2d. Move the API to PM2 (about one minute of API downtime)",
       "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L1",
-      "id": "docs_docker_docker_containerization",
-      "community": 112,
-      "norm_label": "docker containerization"
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L119",
+      "id": "docs_deployment_guide_2d_move_the_api_to_pm2_about_one_minute_of_api_downtime",
+      "community": 108,
+      "norm_label": "2d. move the api to pm2 (about one minute of api downtime)"
     },
     {
-      "label": "Repos",
+      "label": "2e. Remove Docker and free the space",
       "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L5",
-      "id": "docs_docker_repos",
-      "community": 112,
-      "norm_label": "repos"
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L130",
+      "id": "docs_deployment_guide_2e_remove_docker_and_free_the_space",
+      "community": 108,
+      "norm_label": "2e. remove docker and free the space"
     },
     {
-      "label": "Quick start (backend only)",
+      "label": "2f. Fix the GitHub deploy secrets",
       "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L14",
-      "id": "docs_docker_quick_start_backend_only",
-      "community": 112,
-      "norm_label": "quick start (backend only)"
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L141",
+      "id": "docs_deployment_guide_2f_fix_the_github_deploy_secrets",
+      "community": 108,
+      "norm_label": "2f. fix the github deploy secrets"
     },
     {
-      "label": "Quick start (website / admin)",
+      "label": "3. Day to day",
       "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L36",
-      "id": "docs_docker_quick_start_website_admin",
-      "community": 112,
-      "norm_label": "quick start (website / admin)"
-    },
-    {
-      "label": "Full stack (single VPS)",
-      "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L48",
-      "id": "docs_docker_full_stack_single_vps",
-      "community": 112,
-      "norm_label": "full stack (single vps)"
-    },
-    {
-      "label": "Production checklist",
-      "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L65",
-      "id": "docs_docker_production_checklist",
-      "community": 112,
-      "norm_label": "production checklist"
-    },
-    {
-      "label": "Health checks",
-      "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L75",
-      "id": "docs_docker_health_checks",
-      "community": 112,
-      "norm_label": "health checks"
-    },
-    {
-      "label": "CI / deploy",
-      "file_type": "document",
-      "source_file": "docs/docker.md",
-      "source_location": "L81",
-      "id": "docs_docker_ci_deploy",
-      "community": 112,
-      "norm_label": "ci / deploy"
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L151",
+      "id": "docs_deployment_guide_3_day_to_day",
+      "community": 108,
+      "norm_label": "3. day to day"
     },
     {
       "label": "google-wallet.md",
@@ -11532,7 +11487,7 @@
       "label": "PayU Dashboard checklist (manual)",
       "file_type": "document",
       "source_file": "docs/payu-setup.md",
-      "source_location": "L54",
+      "source_location": "L52",
       "id": "docs_payu_setup_payu_dashboard_checklist_manual",
       "community": 116,
       "norm_label": "payu dashboard checklist (manual)"
@@ -11541,7 +11496,7 @@
       "label": "Callback behaviour",
       "file_type": "document",
       "source_file": "docs/payu-setup.md",
-      "source_location": "L64",
+      "source_location": "L62",
       "id": "docs_payu_setup_callback_behaviour",
       "community": 116,
       "norm_label": "callback behaviour"
@@ -11550,7 +11505,7 @@
       "label": "Smoke tests",
       "file_type": "document",
       "source_file": "docs/payu-setup.md",
-      "source_location": "L69",
+      "source_location": "L67",
       "id": "docs_payu_setup_smoke_tests",
       "community": 116,
       "norm_label": "smoke tests"
@@ -11664,19 +11619,19 @@
       "norm_label": "worker containers (scale horizontally)"
     },
     {
-      "label": "Docker Compose",
+      "label": "PM2",
       "file_type": "document",
       "source_file": "docs/scaling.md",
       "source_location": "L73",
-      "id": "docs_scaling_docker_compose",
+      "id": "docs_scaling_pm2",
       "community": 104,
-      "norm_label": "docker compose"
+      "norm_label": "pm2"
     },
     {
       "label": "Scalability features",
       "file_type": "document",
       "source_file": "docs/scaling.md",
-      "source_location": "L78",
+      "source_location": "L79",
       "id": "docs_scaling_scalability_features",
       "community": 104,
       "norm_label": "scalability features"
@@ -11685,7 +11640,7 @@
       "label": "Key environment variables",
       "file_type": "document",
       "source_file": "docs/scaling.md",
-      "source_location": "L90",
+      "source_location": "L91",
       "id": "docs_scaling_key_environment_variables",
       "community": 104,
       "norm_label": "key environment variables"
@@ -11694,7 +11649,7 @@
       "label": "Health checks",
       "file_type": "document",
       "source_file": "docs/scaling.md",
-      "source_location": "L100",
+      "source_location": "L101",
       "id": "docs_scaling_health_checks",
       "community": 104,
       "norm_label": "health checks"
@@ -11703,7 +11658,7 @@
       "label": "Monitoring",
       "file_type": "document",
       "source_file": "docs/scaling.md",
-      "source_location": "L105",
+      "source_location": "L106",
       "id": "docs_scaling_monitoring",
       "community": 104,
       "norm_label": "monitoring"
@@ -11878,6 +11833,177 @@
       "id": "remidies_remidies_validation_inventorysummaryschema",
       "community": 8,
       "norm_label": "inventorysummaryschema"
+    },
+    {
+      "label": "Production Deployment Guide (Ubuntu 24.04)",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L1",
+      "community": 108,
+      "norm_label": "production deployment guide (ubuntu 24.04)",
+      "id": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04"
+    },
+    {
+      "label": "Stack",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L3",
+      "community": 108,
+      "norm_label": "stack",
+      "id": "docs_deployment_guide_stack"
+    },
+    {
+      "label": "1. Server setup",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L11",
+      "community": 108,
+      "norm_label": "1. server setup",
+      "id": "docs_deployment_guide_1_server_setup"
+    },
+    {
+      "label": "2. Database",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L19",
+      "community": 108,
+      "norm_label": "2. database",
+      "id": "docs_deployment_guide_2_database"
+    },
+    {
+      "label": "3. Deploy backend",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L26",
+      "community": 108,
+      "norm_label": "3. deploy backend",
+      "id": "docs_deployment_guide_3_deploy_backend"
+    },
+    {
+      "label": "4. PM2",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L38",
+      "community": 108,
+      "norm_label": "4. pm2",
+      "id": "docs_deployment_guide_4_pm2"
+    },
+    {
+      "label": "5. Nginx",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L47",
+      "community": 108,
+      "norm_label": "5. nginx",
+      "id": "docs_deployment_guide_5_nginx"
+    },
+    {
+      "label": "6. Docker alternative",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L72",
+      "community": 108,
+      "norm_label": "6. docker alternative",
+      "id": "docs_deployment_guide_6_docker_alternative"
+    },
+    {
+      "label": "7. Health checks",
+      "file_type": "document",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L78",
+      "community": 108,
+      "norm_label": "7. health checks",
+      "id": "docs_deployment_guide_7_health_checks"
+    },
+    {
+      "label": "docker.md",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L1",
+      "community": 112,
+      "norm_label": "docker.md",
+      "id": "docs_docker"
+    },
+    {
+      "label": "Docker containerization",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L1",
+      "community": 112,
+      "norm_label": "docker containerization",
+      "id": "docs_docker_docker_containerization"
+    },
+    {
+      "label": "Repos",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L5",
+      "community": 112,
+      "norm_label": "repos",
+      "id": "docs_docker_repos"
+    },
+    {
+      "label": "Quick start (backend only)",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L14",
+      "community": 112,
+      "norm_label": "quick start (backend only)",
+      "id": "docs_docker_quick_start_backend_only"
+    },
+    {
+      "label": "Quick start (website / admin)",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L36",
+      "community": 112,
+      "norm_label": "quick start (website / admin)",
+      "id": "docs_docker_quick_start_website_admin"
+    },
+    {
+      "label": "Full stack (single VPS)",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L48",
+      "community": 112,
+      "norm_label": "full stack (single vps)",
+      "id": "docs_docker_full_stack_single_vps"
+    },
+    {
+      "label": "Production checklist",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L65",
+      "community": 112,
+      "norm_label": "production checklist",
+      "id": "docs_docker_production_checklist"
+    },
+    {
+      "label": "Health checks",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L75",
+      "community": 112,
+      "norm_label": "health checks",
+      "id": "docs_docker_health_checks"
+    },
+    {
+      "label": "CI / deploy",
+      "file_type": "document",
+      "source_file": "docs/docker.md",
+      "source_location": "L81",
+      "community": 112,
+      "norm_label": "ci / deploy",
+      "id": "docs_docker_ci_deploy"
+    },
+    {
+      "label": "Docker Compose",
+      "file_type": "document",
+      "source_file": "docs/scaling.md",
+      "source_location": "L73",
+      "community": 104,
+      "norm_label": "docker compose",
+      "id": "docs_scaling_docker_compose"
     },
     {
       "label": "app.ts",
@@ -15274,6 +15400,16 @@
   ],
   "links": [
     {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "deploy.sh",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "deploy",
+      "target": "deploy_path",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "deploy.sh",
@@ -15282,26 +15418,6 @@
       "confidence_score": 1.0,
       "source": "deploy",
       "target": "users_wizcoderr_developer_vastu_backend_deploy_sh__entry"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "deploy/up.sh",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "deploy_up",
-      "target": "users_wizcoderr_developer_vastu_backend_deploy_up_sh__entry"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docker/entrypoint-api.sh",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docker_entrypoint_api",
-      "target": "users_wizcoderr_developer_vastu_backend_docker_entrypoint_api_sh__entry"
     },
     {
       "relation": "contains",
@@ -16094,6 +16210,26 @@
       "confidence_score": 1.0,
       "source": "users_wizcoderr_developer_vastu_backend_scripts_fix_api_dns_sh__entry",
       "target": "scripts_fix_api_dns_upsert_a_record"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/start-api.sh",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "scripts_start_api",
+      "target": "scripts_start_api_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/start-api.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "scripts_start_api",
+      "target": "users_wizcoderr_developer_vastu_backend_scripts_start_api_sh__entry",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -25970,9 +26106,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_service",
-      "confidence_score": 1.0
+      "target": "device_device_service"
     },
     {
       "relation": "calls",
@@ -26047,9 +26183,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_service_approvedevicerequest",
-      "confidence_score": 1.0
+      "target": "device_device_service_approvedevicerequest"
     },
     {
       "relation": "calls",
@@ -26069,9 +26205,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_service_rejectdevicerequest",
-      "confidence_score": 1.0
+      "target": "device_device_service_rejectdevicerequest"
     },
     {
       "relation": "calls",
@@ -26102,9 +26238,9 @@
       "source_file": "tests/api/device-limit.test.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_device_limit_test",
-      "target": "device_device_telegram",
-      "confidence_score": 1.0
+      "target": "device_device_telegram"
     },
     {
       "relation": "contains",
@@ -26112,9 +26248,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_telegram_action",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_action"
     },
     {
       "relation": "contains",
@@ -26122,9 +26258,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_telegram_confirmapprovekeyboard",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_confirmapprovekeyboard"
     },
     {
       "relation": "contains",
@@ -26132,9 +26268,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_telegram_data",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_data"
     },
     {
       "relation": "contains",
@@ -26142,9 +26278,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_telegram_devicerequestactionresult",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_devicerequestactionresult"
     },
     {
       "relation": "contains",
@@ -26152,9 +26288,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_telegram_devicerequestkeyboard",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_devicerequestkeyboard"
     },
     {
       "relation": "contains",
@@ -26162,9 +26298,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_telegram_escapehtml",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_escapehtml"
     },
     {
       "relation": "contains",
@@ -26172,9 +26308,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram",
-      "target": "device_device_telegram_handledevicerequestaction",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_handledevicerequestaction"
     },
     {
       "relation": "imports_from",
@@ -26183,9 +26319,9 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "notification_telegram_service_devicetelegram",
-      "target": "device_device_telegram",
-      "confidence_score": 1.0
+      "target": "device_device_telegram"
     },
     {
       "relation": "calls",
@@ -26194,9 +26330,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram_confirmapprovekeyboard",
-      "target": "device_device_telegram_data",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_data"
     },
     {
       "relation": "calls",
@@ -26205,9 +26341,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram_devicerequestkeyboard",
-      "target": "device_device_telegram_data",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_data"
     },
     {
       "relation": "calls",
@@ -26216,9 +26352,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L64",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram_handledevicerequestaction",
-      "target": "device_device_telegram_devicerequestkeyboard",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_devicerequestkeyboard"
     },
     {
       "relation": "calls",
@@ -26227,9 +26363,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram_handledevicerequestaction",
-      "target": "device_device_telegram_confirmapprovekeyboard",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_confirmapprovekeyboard"
     },
     {
       "relation": "calls",
@@ -26238,9 +26374,9 @@
       "source_file": "src/device/device.telegram.ts",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "device_device_telegram_handledevicerequestaction",
-      "target": "device_device_telegram_escapehtml",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_escapehtml"
     },
     {
       "relation": "imports",
@@ -26249,9 +26385,9 @@
       "source_file": "tests/api/device-limit.test.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "api_device_limit_test",
-      "target": "device_device_telegram_handledevicerequestaction",
-      "confidence_score": 1.0
+      "target": "device_device_telegram_handledevicerequestaction"
     },
     {
       "relation": "contains",
@@ -29503,9 +29639,9 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "notification_telegram_service",
-      "target": "notification_telegram_service_devicetelegram",
-      "confidence_score": 1.0
+      "target": "notification_telegram_service_devicetelegram"
     },
     {
       "relation": "contains",
@@ -29523,9 +29659,9 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "notification_telegram_service",
-      "target": "notification_telegram_service_keyboardfor",
-      "confidence_score": 1.0
+      "target": "notification_telegram_service_keyboardfor"
     },
     {
       "relation": "contains",
@@ -29663,9 +29799,9 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "notification_telegram_service_keyboardfor",
-      "target": "notification_telegram_service_devicetelegram",
-      "confidence_score": 1.0
+      "target": "notification_telegram_service_devicetelegram"
     },
     {
       "relation": "calls",
@@ -29674,9 +29810,9 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L377",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "notification_telegram_service_telegramservice_processpendingnotifications",
-      "target": "notification_telegram_service_keyboardfor",
-      "confidence_score": 1.0
+      "target": "notification_telegram_service_keyboardfor"
     },
     {
       "relation": "calls",
@@ -29685,9 +29821,9 @@
       "source_file": "src/notification/telegram.service.ts",
       "source_location": "L442",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "notification_telegram_service_telegramservice_retrynotification",
-      "target": "notification_telegram_service_keyboardfor",
-      "confidence_score": 1.0
+      "target": "notification_telegram_service_keyboardfor"
     },
     {
       "relation": "imports",
@@ -41873,51 +42009,71 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L11",
+      "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_1_server_setup"
+      "source": "docs_deployment_guide",
+      "target": "docs_deployment_guide_production_deployment_pm2_nginx_no_docker",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L19",
+      "source_location": "L17",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_2_database"
+      "source": "docs_deployment_guide_production_deployment_pm2_nginx_no_docker",
+      "target": "docs_deployment_guide_1_one_time_server_setup",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L26",
+      "source_location": "L68",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_3_deploy_backend"
+      "source": "docs_deployment_guide_production_deployment_pm2_nginx_no_docker",
+      "target": "docs_deployment_guide_2_moving_from_docker_one_time",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L38",
+      "source_location": "L151",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_4_pm2"
+      "source": "docs_deployment_guide_production_deployment_pm2_nginx_no_docker",
+      "target": "docs_deployment_guide_3_day_to_day",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L47",
+      "source_location": "L41",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_5_nginx"
+      "source": "docs_deployment_guide_1_one_time_server_setup",
+      "target": "docs_deployment_guide_chromium_only_for_the_whatsapp_client",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "docs_deployment_guide_1_one_time_server_setup",
+      "target": "docs_deployment_guide_folders_for_the_two_static_sites",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "docs_deployment_guide_1_one_time_server_setup",
+      "target": "docs_deployment_guide_runtimes",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -41925,109 +42081,59 @@
       "source_file": "docs/deployment-guide.md",
       "source_location": "L72",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_6_docker_alternative"
+      "source": "docs_deployment_guide_2_moving_from_docker_one_time",
+      "target": "docs_deployment_guide_2a_look_before_deleting",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L78",
+      "source_location": "L91",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_7_health_checks"
+      "source": "docs_deployment_guide_2_moving_from_docker_one_time",
+      "target": "docs_deployment_guide_2b_build_the_two_sites_while_the_old_containers_keep_serving",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/deployment-guide.md",
-      "source_location": "L3",
+      "source_location": "L98",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
-      "target": "docs_deployment_guide_stack"
+      "source": "docs_deployment_guide_2_moving_from_docker_one_time",
+      "target": "docs_deployment_guide_2c_switch_nginx_to_the_new_configs",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L1",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L119",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker",
-      "target": "docs_docker_docker_containerization"
+      "source": "docs_deployment_guide_2_moving_from_docker_one_time",
+      "target": "docs_deployment_guide_2d_move_the_api_to_pm2_about_one_minute_of_api_downtime",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L81",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L130",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker_docker_containerization",
-      "target": "docs_docker_ci_deploy"
+      "source": "docs_deployment_guide_2_moving_from_docker_one_time",
+      "target": "docs_deployment_guide_2e_remove_docker_and_free_the_space",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L48",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L141",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker_docker_containerization",
-      "target": "docs_docker_full_stack_single_vps"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L75",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker_docker_containerization",
-      "target": "docs_docker_health_checks"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L65",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker_docker_containerization",
-      "target": "docs_docker_production_checklist"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L14",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker_docker_containerization",
-      "target": "docs_docker_quick_start_backend_only"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L36",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker_docker_containerization",
-      "target": "docs_docker_quick_start_website_admin"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "docs/docker.md",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "docs_docker_docker_containerization",
-      "target": "docs_docker_repos"
+      "source": "docs_deployment_guide_2_moving_from_docker_one_time",
+      "target": "docs_deployment_guide_2f_fix_the_github_deploy_secrets",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -42383,6 +42489,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/scaling.md",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "docs_scaling_production_recommended",
+      "target": "docs_scaling_pm2",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/scaling.md",
       "source_location": "L61",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -42558,6 +42674,166 @@
       "confidence_score": 1.0,
       "source": "docs_upi_payment_api_testing_locally_mock_provider",
       "target": "docs_upi_payment_api_5_instant_complete_webhook"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_1_server_setup"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_2_database"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_3_deploy_backend"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_4_pm2"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_5_nginx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L72",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_6_docker_alternative"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L78",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_7_health_checks"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/deployment-guide.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_guide_production_deployment_guide_ubuntu_24_04",
+      "target": "docs_deployment_guide_stack"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker",
+      "target": "docs_docker_docker_containerization"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker_docker_containerization",
+      "target": "docs_docker_ci_deploy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker_docker_containerization",
+      "target": "docs_docker_full_stack_single_vps"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker_docker_containerization",
+      "target": "docs_docker_health_checks"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L65",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker_docker_containerization",
+      "target": "docs_docker_production_checklist"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker_docker_containerization",
+      "target": "docs_docker_quick_start_backend_only"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker_docker_containerization",
+      "target": "docs_docker_quick_start_website_admin"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/docker.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_docker_docker_containerization",
+      "target": "docs_docker_repos"
     },
     {
       "relation": "contains",
@@ -48219,5 +48495,5 @@
       "source_file": "ADMIN_REACT_PROMPT.md"
     }
   ],
-  "built_at_commit": "f182701c087c527d1498843f6120dcce7eaa7658"
+  "built_at_commit": "7797001ae20f04c9420c315c43718fed4ffdf49c"
 }
