@@ -21,7 +21,7 @@ done
 
 echo "==> Deploying vastu_backend (${TARGET_REF})..."
 git fetch origin master
-# Only tracked files are reset: .env, uploads/, storage/, logs/ and .wwebjs_auth/ are kept.
+# Only tracked files are reset: .env, uploads/, storage/ and logs/ are kept.
 git reset --hard "${TARGET_REF}"
 
 if ! grep -q '^PAYU_MERCHANT_KEY_PROD=.\+' .env && ! grep -q '^PAYU_MERCHANT_KEY=.\+' .env; then
@@ -29,8 +29,7 @@ if ! grep -q '^PAYU_MERCHANT_KEY_PROD=.\+' .env && ! grep -q '^PAYU_MERCHANT_KEY
 fi
 
 echo "==> Installing dependencies..."
-# Chromium comes from the system (PUPPETEER_EXECUTABLE_PATH in .env), not a per-install download.
-PUPPETEER_SKIP_DOWNLOAD=true bun install --frozen-lockfile --production
+bun install --frozen-lockfile --production
 
 echo "==> Generating Prisma client and syncing MongoDB schema..."
 ./node_modules/.bin/prisma generate

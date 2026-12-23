@@ -38,18 +38,6 @@ pm2 set pm2-logrotate:retain 5
 pm2 set pm2-logrotate:compress true
 ```
 
-### Chromium (only for the WhatsApp client)
-
-If you don't use WhatsApp alerts, set `WHATSAPP_ENABLED=false` in `~/vastu_backend/.env` and skip this step.
-
-Otherwise, install Chromium and point `PUPPETEER_EXECUTABLE_PATH` in `.env` at it:
-
-```bash
-sudo apt install -y chromium      # Debian: /usr/bin/chromium
-# Ubuntu: sudo snap install chromium   ->  /snap/bin/chromium
-which chromium chromium-browser
-```
-
 ### Folders for the two static sites
 
 ```bash
@@ -84,7 +72,6 @@ cd ~/vastu_backend
 git pull origin master
 docker cp vastu_backend:/app/uploads/. uploads/ 2>/dev/null || true
 docker cp vastu_backend:/app/storage/. storage/ 2>/dev/null || true
-docker cp vastu_backend:/app/.wwebjs_auth/. .wwebjs_auth/ 2>/dev/null || true
 docker cp vastu_backend:/app/logs/. logs/ 2>/dev/null || true
 ```
 

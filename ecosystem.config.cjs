@@ -8,8 +8,8 @@ module.exports = {
       cwd: __dirname,
       script: 'scripts/start-api.sh',
       interpreter: 'bash',
-      // One instance only: the Telegram bot (long polling), WhatsApp client and
-      // background workers must not run twice.
+      // One instance only: the Telegram bot (long polling) and background
+      // workers must not run twice.
       exec_mode: 'fork',
       instances: 1,
       autorestart: true,
