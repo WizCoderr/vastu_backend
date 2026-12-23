@@ -2,7 +2,6 @@ import { prisma } from "../core/prisma";
 import logger from "../utils/logger";
 import { LiveClassRepository } from "../live-class/live-class.repository";
 import { NotificationService } from "./notification.service";
-import { WhatsAppService } from "./whatsapp.service";
 import { TelegramService } from "./telegram.service";
 
 // =============================================================================
@@ -170,18 +169,6 @@ async function autoUpdateClassStatus(): Promise<void> {
 }
 
 /**
- * Process pending WhatsApp notifications
- */
-async function processWhatsAppNotifications(): Promise<number> {
-    try {
-        return await WhatsAppService.processPendingNotifications();
-    } catch (error) {
-        logger.error("NotificationWorker: Error processing WhatsApp notifications", { error });
-        return 0;
-    }
-}
-
-/**
  * Process pending Telegram notifications
  */
 async function processTelegramNotifications(): Promise<number> {
@@ -209,10 +196,9 @@ async function workerTick(): Promise<void> {
         logger.debug("NotificationWorker: Starting tick");
 
         // Run all jobs
-        const [liveClassCount, recordingCount, whatsAppCount, telegramCount] = await Promise.all([
+        const [liveClassCount, recordingCount, telegramCount] = await Promise.all([
             processLiveClassNotifications(),
             processRecordingNotifications(),
-            processWhatsAppNotifications(),
             processTelegramNotifications(),
         ]);
 
@@ -221,11 +207,10 @@ async function workerTick(): Promise<void> {
 
         const duration = Date.now() - startTime;
 
-        if (liveClassCount > 0 || recordingCount > 0 || whatsAppCount > 0 || telegramCount > 0) {
+        if (liveClassCount > 0 || recordingCount > 0 || telegramCount > 0) {
             logger.info("NotificationWorker: Tick completed", {
                 liveClassNotifications: liveClassCount,
                 recordingNotifications: recordingCount,
-                whatsAppNotifications: whatsAppCount,
                 telegramNotifications: telegramCount,
                 durationMs: duration,
             });

@@ -44,7 +44,6 @@ export const adminRequiredRoutes: RouteSpec[] = [
   { method: "GET", path: "/api/payments/admin/all" },
   { method: "GET", path: "/api/payments/admin/transactions" },
   { method: "GET", path: "/api/admin/remidies/categories" },
-  { method: "GET", path: "/api/admin/whatsapp/status" },
   { method: "GET", path: "/api/admin/telegram/status" },
   { method: "GET", path: "/api/admin/wallet/passes" },
   { method: "POST", path: "/api/admin/enroll" },

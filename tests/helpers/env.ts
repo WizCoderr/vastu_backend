@@ -7,7 +7,6 @@ process.env.JWT_SECRET = process.env.JWT_SECRET || "test-jwt-secret-for-api-test
 process.env.JWT_REFRESH_SECRET =
   process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET;
 process.env.PROCESS_ROLE = "api";
-process.env.WHATSAPP_ENABLED = "false";
 process.env.TELEGRAM_ENABLED = "false";
 process.env.REDIS_ENABLED = "false";
 process.env.RATE_LIMIT_WINDOW_SEC = "60";

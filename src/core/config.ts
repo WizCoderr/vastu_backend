@@ -56,13 +56,6 @@ export const config = {
         logOnly: process.env.SMTP_LOG_ONLY === 'true',
     },
 
-    whatsapp: {
-        adminPhone: process.env.WHATSAPP_ADMIN_PHONE || '',
-        sessionPath: process.env.WHATSAPP_SESSION_PATH || '.wwebjs_auth',
-        enabled: process.env.WHATSAPP_ENABLED !== 'false',
-        chromiumPath: process.env.PUPPETEER_EXECUTABLE_PATH || '/usr/bin/chromium',
-    },
-
     telegram: {
         botToken: trimEnv(process.env.TELEGRAM_BOT_TOKEN) || '',
         adminChatId: trimEnv(process.env.TELEGRAM_ADMIN_CHAT_ID) || '',

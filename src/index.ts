@@ -4,7 +4,6 @@ import { config } from './config';
 import { config as coreConfig } from './core/config';
 import logger from './utils/logger';
 import { startNotificationWorker } from './notification/notification.worker';
-import { WhatsAppService } from './notification/whatsapp.service';
 import { TelegramService } from './notification/telegram.service';
 import { startPaymentWorkers, stopPaymentWorkers, shouldRunPaymentWorkers } from './payment/jobs/payment-jobs';
 
@@ -18,10 +17,6 @@ const startBackgroundServices = () => {
 
     startNotificationWorker();
     startPaymentWorkers();
-
-    WhatsAppService.initClient().catch((error) => {
-        logger.error('Failed to initialize WhatsApp client', { error });
-    });
 
     TelegramService.initBot().catch((error) => {
         logger.error('Failed to initialize Telegram bot', { error });
@@ -38,7 +33,6 @@ const startBackgroundServices = () => {
 const shutdown = async (signal: string) => {
     logger.info(`Received ${signal}, shutting down...`);
     await stopPaymentWorkers();
-    await WhatsAppService.shutdown();
     await TelegramService.shutdown();
     process.exit(0);
 };
@@ -76,15 +70,7 @@ try {
 const configuredWorkers = parseInt(process.env.WEB_CONCURRENCY || process.env.WORKERS || '1', 10);
 const forceCluster = process.env.FORCE_CLUSTER === 'true';
 
-const numCPUs =
-    coreConfig.whatsapp.enabled && configuredWorkers > 1
-        ? (() => {
-              logger.warn(
-                  `WhatsApp requires single process; ignoring WORKERS=${configuredWorkers}. Set WORKERS=1 when WHATSAPP_ENABLED=true.`,
-              );
-              return 1;
-          })()
-        : configuredWorkers;
+const numCPUs = configuredWorkers;
 
 if ((numCPUs > 1 || forceCluster) && cluster.isPrimary) {
     logger.info(`Master ${process.pid} is running`);
