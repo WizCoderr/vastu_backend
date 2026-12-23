@@ -70,9 +70,10 @@ PAYMENT_VERIFY_CONCURRENCY=10
 bun run worker
 ```
 
-### Docker Compose
+### PM2
+Run extra payment workers as separate PM2 processes (`PROCESS_ROLE=worker`):
 ```bash
-docker compose up -d --scale payment-worker=3
+PROCESS_ROLE=worker pm2 start "bun run src/worker.ts" --name payment-worker -i 3
 ```
 
 ## Scalability features

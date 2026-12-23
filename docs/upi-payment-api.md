@@ -64,7 +64,7 @@ Mock bank (`PAYMENT_BANK_PROVIDER=mock`) auto-marks payments **COMPLETED** after
 
 ```bash
 cd vastu_backend
-docker compose up -d redis
+redis-server --daemonize yes   # or your local Redis
 bun run dev          # terminal 1 — API
 bun run worker       # terminal 2 — payment jobs (or use PROCESS_ROLE=all in dev)
 ```

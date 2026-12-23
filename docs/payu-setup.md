@@ -44,9 +44,7 @@ PAYU_WEB_RETURN_URL=https://vastuarunsharma.com
 Then restart:
 
 ```bash
-cd ~/vastu_backend
-docker compose -f deploy/docker-compose.stack.yml up -d --build
-# or: docker compose -f docker-compose.prod.yml up -d --build
+pm2 restart vastu-api --update-env
 ```
 
 Do **not** put live salt in the git repo, GitHub secrets for this deploy path, or chat logs.
