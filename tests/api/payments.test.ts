@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import app from "../../src/app";
 import { createTestClient, type TestHttpClient } from "../helpers/http";
 import { authHeader, studentToken } from "../helpers/tokens";
+import { registerStudent } from "../helpers/students";
 
 describe("Payments API", () => {
   let client: TestHttpClient;
@@ -72,7 +73,7 @@ describe("Payments API", () => {
 
   test("POST /api/payments/course/order validates body when authenticated", async () => {
     const res = await client.request("POST", "/api/payments/course/order", {
-      headers: authHeader(studentToken()),
+      headers: authHeader((await registerStudent(client)).token),
       body: {},
     });
     expect([400, 404, 422]).toContain(res.status);

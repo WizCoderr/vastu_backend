@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { deviceInfoSchema, type AuthErrorCode } from '../device/device.dto';
 
 const emailField = z.string().max(254).email().transform((value) => value.trim().toLowerCase());
 const passwordField = z.string().min(8).max(128);
@@ -10,6 +11,8 @@ export const registerSchema = z.object({
     password: passwordField,
     name: nameField,
     phoneNumber: phoneField,
+    // Optional in the schema so older clients get a clear "please update" reply instead of a validation error.
+    device: deviceInfoSchema.optional(),
 });
 
 export const updateProfileSchema = z.object({
@@ -20,6 +23,7 @@ export const updateProfileSchema = z.object({
 export const loginSchema = z.object({
     email: emailField,
     password: z.string().min(1).max(128),
+    device: deviceInfoSchema.optional(),
 });
 
 export const forgotPasswordSchema = z.object({
@@ -56,6 +60,15 @@ export interface AuthResponse {
     token: string;
     refreshToken?: string;
     user: UserDto;
+}
+
+/** Failed auth result with a machine-readable code clients can branch on. */
+export interface AuthFailure {
+    success: false;
+    error: string;
+    code?: AuthErrorCode;
+    /** Set with DEVICE_APPROVAL_REQUIRED. */
+    requestId?: string;
 }
 
 export interface AuthMessageResponse {

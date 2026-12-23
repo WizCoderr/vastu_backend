@@ -1,4 +1,4 @@
-import { Bot, Context } from 'grammy';
+import { Bot, Context, InlineKeyboard } from 'grammy';
 import {
   OrderStatus,
   TelegramNotificationStatus,
@@ -26,6 +26,20 @@ const isAdminChat = (chatId: number | string): boolean => {
 const replyHtml = async (ctx: Context, text: string) => {
   await ctx.reply(text, { parse_mode: 'HTML' });
 };
+
+// Loaded lazily: the device module also imports this service (to queue alerts).
+const deviceTelegram = () => import('../device/device.telegram');
+
+/** Inline buttons for alerts that can be acted on from Telegram. */
+async function keyboardFor(notification: {
+  type: TelegramNotificationType;
+  referenceId: string | null;
+}): Promise<InlineKeyboard | undefined> {
+  if (notification.type === 'DEVICE_REQUEST' && notification.referenceId) {
+    return (await deviceTelegram()).deviceRequestKeyboard(notification.referenceId);
+  }
+  return undefined;
+}
 
 export class TelegramService {
   static isRunning(): boolean {
@@ -126,6 +140,49 @@ export class TelegramService {
     instance.command('start', async (ctx) => {
       const chatId = String(ctx.chat?.id ?? '');
       await replyHtml(ctx, TelegramMessages.start(chatId, isAdminChat(chatId)));
+    });
+
+    // Approve / Reject buttons on device login request alerts.
+    instance.callbackQuery(/^devreq:/, async (ctx) => {
+      const chatId = ctx.callbackQuery.message?.chat.id;
+      if (chatId == null || !isAdminChat(chatId)) {
+        await ctx.answerCallbackQuery({ text: 'Unauthorized', show_alert: true });
+        return;
+      }
+
+      const from = ctx.callbackQuery.from;
+      const displayName = from.username
+        ? `@${from.username}`
+        : [from.first_name, from.last_name].filter(Boolean).join(' ');
+
+      const { handleDeviceRequestAction } = await deviceTelegram();
+      let result;
+      try {
+        result = await handleDeviceRequestAction(ctx.callbackQuery.data, {
+          telegramUserId: from.id,
+          displayName,
+        });
+      } catch (error) {
+        logger.error('TelegramService: device request action failed', { error });
+        await ctx.answerCallbackQuery({ text: 'Something went wrong. Try the admin panel.', show_alert: true });
+        return;
+      }
+
+      await ctx.answerCallbackQuery({ text: result.toast, show_alert: result.alert ?? false });
+      if (result.keyboard) {
+        await ctx
+          .editMessageReplyMarkup({
+            reply_markup: result.keyboard === 'remove' ? new InlineKeyboard() : result.keyboard,
+          })
+          .catch((error) => logger.warn('TelegramService: could not update buttons', { error }));
+      }
+      if (result.reply) {
+        const messageId = ctx.callbackQuery.message?.message_id;
+        await ctx.reply(result.reply, {
+          parse_mode: 'HTML',
+          ...(messageId ? { reply_parameters: { message_id: messageId } } : {}),
+        });
+      }
     });
 
     instance.command('help', async (ctx) => {
@@ -282,13 +339,20 @@ export class TelegramService {
     });
   }
 
-  static async sendMessage(chatId: string, message: string): Promise<boolean> {
+  static async sendMessage(
+    chatId: string,
+    message: string,
+    replyMarkup?: InlineKeyboard,
+  ): Promise<boolean> {
     if (!bot || !running) {
       return false;
     }
 
     try {
-      await bot.api.sendMessage(chatId, message, { parse_mode: 'HTML' });
+      await bot.api.sendMessage(chatId, message, {
+        parse_mode: 'HTML',
+        ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+      });
       return true;
     } catch (error) {
       logger.error('TelegramService: sendMessage failed', { chatId, error });
@@ -307,7 +371,11 @@ export class TelegramService {
 
     for (const notification of pending) {
       try {
-        const sent = await this.sendMessage(notification.chatId, notification.message);
+        const sent = await this.sendMessage(
+          notification.chatId,
+          notification.message,
+          await keyboardFor(notification),
+        );
         if (sent) {
           await prisma.telegramNotification.update({
             where: { id: notification.id },
@@ -368,7 +436,11 @@ export class TelegramService {
       throw new Error('Notification not found');
     }
 
-    const sent = await this.sendMessage(notification.chatId, notification.message);
+    const sent = await this.sendMessage(
+      notification.chatId,
+      notification.message,
+      await keyboardFor(notification),
+    );
     if (sent) {
       await prisma.telegramNotification.update({
         where: { id },

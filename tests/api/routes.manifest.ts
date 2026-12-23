@@ -34,6 +34,12 @@ export const authRequiredRoutes: RouteSpec[] = [
 /** Endpoints that must reject student tokens with 403 */
 export const adminRequiredRoutes: RouteSpec[] = [
   { method: "GET", path: "/api/admin/students" },
+  { method: "GET", path: "/api/admin/device-requests" },
+  { method: "GET", path: "/api/admin/device-requests/count" },
+  { method: "POST", path: "/api/admin/device-requests/:id/approve", samplePath: "/api/admin/device-requests/x/approve" },
+  { method: "POST", path: "/api/admin/device-requests/:id/reject", samplePath: "/api/admin/device-requests/x/reject" },
+  { method: "GET", path: "/api/admin/students/:userId/devices", samplePath: "/api/admin/students/x/devices" },
+  { method: "POST", path: "/api/admin/devices/:id/remove", samplePath: "/api/admin/devices/x/remove" },
   { method: "GET", path: "/api/instructor/courses" },
   { method: "GET", path: "/api/payments/admin/all" },
   { method: "GET", path: "/api/payments/admin/transactions" },

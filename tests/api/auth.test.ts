@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import app from "../../src/app";
 import { createTestClient, type TestHttpClient } from "../helpers/http";
 import { authHeader, studentToken } from "../helpers/tokens";
+import { registerStudent } from "../helpers/students";
 
 describe("Auth API", () => {
   let client: TestHttpClient;
@@ -90,11 +91,20 @@ describe("Auth API", () => {
   });
 
   test("GET /auth/me accepts valid token (passes auth middleware)", async () => {
+    const student = await registerStudent(client);
+    const res = await client.request("GET", "/auth/me", {
+      headers: authHeader(student.token),
+    });
+    expect(res.status).toBe(200);
+  });
+
+  test("GET /auth/me rejects a student token without a device session", async () => {
     const res = await client.request("GET", "/auth/me", {
       headers: authHeader(studentToken()),
     });
-    // User may not exist in DB — 404 is fine; 401 would mean auth failed
-    expect([200, 404]).toContain(res.status);
+    expect(res.status).toBe(401);
+    const body = (await res.json()) as { code?: string };
+    expect(body.code).toBe("SESSION_EXPIRED");
   });
 
   test("POST /auth/login with unknown user returns 401", async () => {

@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import app from "../../src/app";
 import { createTestClient, type TestHttpClient } from "../helpers/http";
+import { newDevice } from "../helpers/students";
 
 describe("Login flow", () => {
   let client: TestHttpClient;
@@ -16,6 +17,7 @@ describe("Login flow", () => {
   test("POST /auth/login returns wrapped auth payload on success shape", async () => {
     const email = `login-test-${Date.now()}@example.com`;
     const password = "secret123";
+    const device = newDevice("web", "Login flow test");
 
     const registerRes = await client.request("POST", "/auth/register", {
       body: {
@@ -23,6 +25,7 @@ describe("Login flow", () => {
         password,
         name: "Login Test User",
         phoneNumber: "9876543210",
+        device,
       },
     });
 
@@ -32,7 +35,7 @@ describe("Login flow", () => {
     }
 
     const loginRes = await client.request("POST", "/auth/login", {
-      body: { email, password },
+      body: { email, password, device },
     });
 
     expect(loginRes.status).toBe(200);

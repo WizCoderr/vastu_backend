@@ -5,6 +5,27 @@ import { Result } from '../core/result';
 import logger from '../utils/logger';
 import { blacklistToken } from '../core/jwt';
 import { AuthRequest } from '../core/authMiddleware';
+import type { AuthFailure } from './auth.dto';
+import type { DeviceMeta } from '../device/device.service';
+
+const requestMeta = (req: Request): DeviceMeta => ({
+    ipAddress: req.ip,
+    userAgent: req.get('user-agent') ?? undefined,
+});
+
+/** HTTP status for a failed login/register/refresh. */
+const failureStatus = (result: AuthFailure, fallback: number) => {
+    switch (result.code) {
+        case 'DEVICE_APPROVAL_REQUIRED':
+        case 'APP_UPDATE_REQUIRED':
+            return 403;
+        case 'SESSION_EXPIRED':
+        case 'DEVICE_SESSION_REVOKED':
+            return 401;
+        default:
+            return fallback;
+    }
+};
 
 export class AuthIntent {
     static async register(req: Request, res: Response) {
@@ -19,14 +40,14 @@ export class AuthIntent {
             return res.status(400).json(Result.fail(validation.error));
         }
 
-        const result = await AuthReducer.register(validation.data);
+        const result = await AuthReducer.register(validation.data, requestMeta(req));
 
         if (result.success) {
             logger.info('AuthIntent.register: Registration successful', { userId: result.data.user.id });
             return res.status(201).json(result);
         } else {
             logger.error('AuthIntent.register: Registration failed', { error: result.error });
-            return res.status(400).json(result);
+            return res.status(failureStatus(result, 400)).json(result);
         }
     }
 
@@ -44,14 +65,14 @@ export class AuthIntent {
             return res.status(400).json(Result.fail(validation.error));
         }
 
-        const result = await AuthReducer.login(validation.data);
+        const result = await AuthReducer.login(validation.data, requestMeta(req));
 
         if (result.success) {
             logger.info('AuthIntent.login: Login successful', { userId: result.data.user.id });
             return res.status(200).json(result);
         } else {
-            logger.warn('AuthIntent.login: Login failed', { error: result.error });
-            return res.status(401).json(result);
+            logger.warn('AuthIntent.login: Login failed', { error: result.error, code: 'code' in result ? result.code : undefined });
+            return res.status(failureStatus(result, 401)).json(result);
         }
     }
 
@@ -150,7 +171,7 @@ export class AuthIntent {
 
         const result = await AuthReducer.refresh(refreshToken);
         if (!result.success) {
-            return res.status(401).json(result);
+            return res.status(failureStatus(result, 401)).json(result);
         }
 
         return res.status(200).json(result);
